@@ -1,0 +1,5 @@
+next.config.js
+public
+src/aws-exports.js
+aws-exports.js
+.next
