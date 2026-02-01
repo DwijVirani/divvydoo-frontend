@@ -1,12 +1,47 @@
-"use client";
+'use client';
 
-import { useState, useEffect, useCallback } from "react";
-import { getGroup } from "@/lib/api-client";
-import type { Group } from "@/api/types.gen";
+import { useCallback, useEffect, useState } from 'react';
 
-// Note: The API doesn't have a "list all groups for user" endpoint
-// Groups are accessed individually by ID, so we'll need to track group IDs
-// For now, we'll store group IDs in the balance summary's group_balances
+import type { Group } from '@/api/types.gen';
+import { getGroup, getUserGroups } from '@/lib/api-client';
+
+// Hook to fetch all groups for the authenticated user
+export function useUserGroups() {
+  const [data, setData] = useState<Group[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const fetchGroups = useCallback(async () => {
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const response = await getUserGroups();
+
+      if (response.data) {
+        // Ensure data is always an array
+        setData(Array.isArray(response.data) ? response.data : []);
+      } else if (response.error) {
+        setError(
+          (response.error as { error?: string })?.error ||
+            'Failed to fetch groups',
+        );
+        setData([]);
+      }
+    } catch (err) {
+      setError('Failed to fetch groups');
+      setData([]);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchGroups();
+  }, [fetchGroups]);
+
+  return { data, isLoading, error, refetch: fetchGroups };
+}
 
 export function useGroup(groupId: string | undefined) {
   const [data, setData] = useState<Group | null>(null);
@@ -31,11 +66,12 @@ export function useGroup(groupId: string | undefined) {
         setData(response.data);
       } else if (response.error) {
         setError(
-          (response.error as { error?: string })?.error || "Failed to fetch group"
+          (response.error as { error?: string })?.error ||
+            'Failed to fetch group',
         );
       }
     } catch {
-      setError("Failed to fetch group");
+      setError('Failed to fetch group');
     } finally {
       setIsLoading(false);
     }
@@ -55,7 +91,7 @@ export function useGroups(groupIds: string[]) {
   const [error, setError] = useState<string | null>(null);
 
   // Serialize groupIds to avoid reference comparison issues
-  const groupIdsKey = groupIds.join(",");
+  const groupIdsKey = groupIds.join(',');
 
   const fetchGroups = useCallback(async () => {
     if (groupIds.length === 0) {
@@ -69,16 +105,14 @@ export function useGroups(groupIds: string[]) {
 
     try {
       const responses = await Promise.all(
-        groupIds.map((id) => getGroup({ path: { id } }))
+        groupIds.map(id => getGroup({ path: { id } })),
       );
 
-      const groups = responses
-        .filter((r) => r.data)
-        .map((r) => r.data as Group);
+      const groups = responses.filter(r => r.data).map(r => r.data as Group);
 
       setData(groups);
     } catch {
-      setError("Failed to fetch groups");
+      setError('Failed to fetch groups');
     } finally {
       setIsLoading(false);
     }

@@ -1,35 +1,31 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { Plus, Users } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
-import { GroupCard } from "@/components/groups/group-card";
-import { EmptyState } from "@/components/shared/empty-state";
-import { useAuth } from "@/hooks";
-import { useBalances } from "@/hooks/use-balances";
-import { useGroups } from "@/hooks/use-groups";
+import { Plus, Users } from 'lucide-react';
+import Link from 'next/link';
+
+import { GroupCard } from '@/components/groups/group-card';
+import { EmptyState } from '@/components/shared/empty-state';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useAuth } from '@/hooks';
+import { useBalances } from '@/hooks/use-balances';
+import { useUserGroups } from '@/hooks/use-groups';
 
 export default function GroupsPage() {
   const { user } = useAuth();
   const { data: balances, isLoading: balancesLoading } = useBalances(
-    user?.user_id
+    user?.user_id,
   );
 
-  // Get group IDs from balances
-  const groupIds =
-    balances?.group_balances?.map((g) => g.group_id).filter(Boolean) as
-      | string[]
-      | undefined;
-
-  const { data: groups, isLoading: groupsLoading } = useGroups(groupIds ?? []);
+  // Fetch all groups for the user directly from the API
+  const { data: groups = [], isLoading: groupsLoading } = useUserGroups();
 
   const isLoading = balancesLoading || groupsLoading;
 
   // Create a map of group balances for quick lookup
   const balanceMap = new Map(
-    balances?.group_balances?.map((g) => [g.group_id, g.balance]) ?? []
+    balances?.group_balances?.map(g => [g.group_id, g.balance]) ?? [],
   );
 
   return (
@@ -53,7 +49,7 @@ export default function GroupsPage() {
       {/* Groups list */}
       {isLoading ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {[1, 2, 3].map((i) => (
+          {[1, 2, 3].map(i => (
             <Card key={i}>
               <CardHeader className="pb-2">
                 <div className="flex items-center gap-3">
@@ -86,7 +82,7 @@ export default function GroupsPage() {
         />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {groups.map((group) => (
+          {groups.map(group => (
             <GroupCard
               key={group.group_id}
               group={group}
