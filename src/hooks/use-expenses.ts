@@ -1,12 +1,17 @@
-"use client";
+'use client';
 
-import { useState, useEffect, useCallback } from "react";
-import { getUserExpenses, getGroupExpenses, getExpense } from "@/lib/api-client";
-import type { Expense } from "@/api/types.gen";
+import { useCallback, useEffect, useState } from 'react';
+
+import type { Expense } from '@/api/types.gen';
+import {
+  getExpense,
+  getGroupExpenses,
+  getUserExpenses,
+} from '@/lib/api-client';
 
 export function useUserExpenses(
   userId: string | undefined,
-  options?: { limit?: number; offset?: number }
+  options?: { limit?: number; offset?: number },
 ) {
   const [data, setData] = useState<Expense[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -34,11 +39,12 @@ export function useUserExpenses(
         setData(Array.isArray(response.data) ? response.data : []);
       } else if (response.error) {
         setError(
-          (response.error as { error?: string })?.error || "Failed to fetch expenses"
+          (response.error as { error?: string })?.error ||
+            'Failed to fetch expenses',
         );
       }
     } catch {
-      setError("Failed to fetch expenses");
+      setError('Failed to fetch expenses');
     } finally {
       setIsLoading(false);
     }
@@ -53,7 +59,7 @@ export function useUserExpenses(
 
 export function useGroupExpenses(
   groupId: string | undefined,
-  options?: { limit?: number; offset?: number }
+  options?: { limit?: number; offset?: number },
 ) {
   const [data, setData] = useState<Expense[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -81,11 +87,12 @@ export function useGroupExpenses(
         setData(Array.isArray(response.data) ? response.data : []);
       } else if (response.error) {
         setError(
-          (response.error as { error?: string })?.error || "Failed to fetch expenses"
+          (response.error as { error?: string })?.error ||
+            'Failed to fetch expenses',
         );
       }
     } catch {
-      setError("Failed to fetch expenses");
+      setError('Failed to fetch expenses');
     } finally {
       setIsLoading(false);
     }
@@ -121,11 +128,12 @@ export function useExpense(expenseId: string | undefined) {
         setData(response.data);
       } else if (response.error) {
         setError(
-          (response.error as { error?: string })?.error || "Failed to fetch expense"
+          (response.error as { error?: string })?.error ||
+            'Failed to fetch expense',
         );
       }
     } catch {
-      setError("Failed to fetch expense");
+      setError('Failed to fetch expense');
     } finally {
       setIsLoading(false);
     }

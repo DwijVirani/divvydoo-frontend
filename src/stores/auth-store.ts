@@ -1,10 +1,11 @@
-"use client";
+'use client';
 
-import { create } from "zustand";
-import { persist } from "zustand/middleware";
-import type { User } from "@/api/types.gen";
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 
-const TOKEN_KEY = "divvydoo_token";
+import type { User } from '@/api/types.gen';
+
+const TOKEN_KEY = 'divvydoo_token';
 
 interface AuthState {
   token: string | null;
@@ -24,7 +25,7 @@ type AuthStore = AuthState & AuthActions;
 
 export const useAuthStore = create<AuthStore>()(
   persist(
-    (set) => ({
+    set => ({
       token: null,
       user: null,
       isAuthenticated: false,
@@ -56,11 +57,11 @@ export const useAuthStore = create<AuthStore>()(
     }),
     {
       name: TOKEN_KEY,
-      onRehydrateStorage: () => (state) => {
+      onRehydrateStorage: () => state => {
         state?.setHydrated();
       },
-    }
-  )
+    },
+  ),
 );
 
 // Selector hooks for convenience
@@ -71,11 +72,11 @@ export const useAuth = () => {
 };
 
 export const useUser = () => {
-  return useAuthStore((state) => state.user);
+  return useAuthStore(state => state.user);
 };
 
 export const useIsAuthenticated = () => {
-  return useAuthStore((state) => state.isAuthenticated);
+  return useAuthStore(state => state.isAuthenticated);
 };
 
 // Non-reactive getter for use outside React

@@ -1,19 +1,18 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { CurrencyDisplay } from "@/components/shared/currency-display";
-import { UserAvatar } from "@/components/shared/user-avatar";
 import {
   ArrowRight,
-  Check,
-  X,
-  Loader2,
-  Calendar,
   Banknote,
-} from "lucide-react";
+  Calendar,
+  Check,
+  Loader2,
+  X,
+} from 'lucide-react';
+import { useState } from 'react';
+
+import type { Settlement } from '@/api/types.gen';
+import { CurrencyDisplay } from '@/components/shared/currency-display';
+import { UserAvatar } from '@/components/shared/user-avatar';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -24,11 +23,13 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
-import { completeSettlement, cancelSettlement } from "@/lib/api-client";
-import type { Settlement } from "@/api/types.gen";
-import { useAuth } from "@/hooks";
-import { cn } from "@/lib/utils";
+} from '@/components/ui/alert-dialog';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { useAuth } from '@/hooks';
+import { cancelSettlement, completeSettlement } from '@/lib/api-client';
+import { cn } from '@/lib/utils';
 
 interface SettlementCardProps {
   settlement: Settlement;
@@ -36,19 +37,21 @@ interface SettlementCardProps {
 }
 
 const statusColors: Record<string, string> = {
-  pending: "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200",
-  completed: "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200",
-  failed: "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200",
-  cancelled: "bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200",
+  pending:
+    'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200',
+  completed:
+    'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
+  failed: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
+  cancelled: 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200',
 };
 
 const methodLabels: Record<string, string> = {
-  cash: "Cash",
-  bank_transfer: "Bank Transfer",
-  upi: "UPI",
-  paypal: "PayPal",
-  venmo: "Venmo",
-  other: "Other",
+  cash: 'Cash',
+  bank_transfer: 'Bank Transfer',
+  upi: 'UPI',
+  paypal: 'PayPal',
+  venmo: 'Venmo',
+  other: 'Other',
 };
 
 export function SettlementCard({
@@ -61,14 +64,14 @@ export function SettlementCard({
 
   const isPayer = settlement.from_user_id === user?.user_id;
   const isRecipient = settlement.to_user_id === user?.user_id;
-  const isPending = settlement.status === "pending";
+  const isPending = settlement.status === 'pending';
 
   const formattedDate = settlement.created_at
-    ? new Date(settlement.created_at).toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
+    ? new Date(settlement.created_at).toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
       })
-    : "";
+    : '';
 
   async function handleComplete() {
     setIsCompleting(true);
@@ -78,7 +81,7 @@ export function SettlementCard({
       });
       onStatusChange?.();
     } catch (err) {
-      console.error("Failed to complete settlement:", err);
+      console.error('Failed to complete settlement:', err);
     } finally {
       setIsCompleting(false);
     }
@@ -92,7 +95,7 @@ export function SettlementCard({
       });
       onStatusChange?.();
     } catch (err) {
-      console.error("Failed to cancel settlement:", err);
+      console.error('Failed to cancel settlement:', err);
     } finally {
       setIsCancelling(false);
     }
@@ -109,15 +112,20 @@ export function SettlementCard({
             />
             <div className="flex items-center gap-2">
               <span className="text-sm text-muted-foreground">
-                {isPayer ? "You" : settlement.from_user_id}
+                {isPayer ? 'You' : settlement.from_user_id}
               </span>
               <ArrowRight className="h-4 w-4 text-muted-foreground" />
               <span className="text-sm text-muted-foreground">
-                {isRecipient ? "You" : settlement.to_user_id}
+                {isRecipient ? 'You' : settlement.to_user_id}
               </span>
             </div>
           </div>
-          <Badge className={cn("capitalize", statusColors[settlement.status ?? "pending"])}>
+          <Badge
+            className={cn(
+              'capitalize',
+              statusColors[settlement.status ?? 'pending'],
+            )}
+          >
             {settlement.status}
           </Badge>
         </div>
@@ -131,7 +139,7 @@ export function SettlementCard({
             </div>
             <div className="flex items-center gap-1">
               <Banknote className="h-4 w-4" />
-              {methodLabels[settlement.method ?? "other"]}
+              {methodLabels[settlement.method ?? 'other']}
             </div>
           </div>
           <span className="text-lg font-semibold">
@@ -143,7 +151,9 @@ export function SettlementCard({
         </div>
 
         {settlement.description && (
-          <p className="text-sm text-muted-foreground">{settlement.description}</p>
+          <p className="text-sm text-muted-foreground">
+            {settlement.description}
+          </p>
         )}
 
         {isPending && (

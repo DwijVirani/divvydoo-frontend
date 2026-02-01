@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn } from '@/lib/utils';
 
 interface CurrencyDisplayProps {
   amount: number;
@@ -9,12 +9,12 @@ interface CurrencyDisplayProps {
 
 export function CurrencyDisplay({
   amount,
-  currency = "USD",
+  currency = 'USD',
   className,
   showSign = false,
 }: CurrencyDisplayProps) {
-  const formatter = new Intl.NumberFormat("en-US", {
-    style: "currency",
+  const formatter = new Intl.NumberFormat('en-US', {
+    style: 'currency',
     currency,
   });
 
@@ -25,13 +25,13 @@ export function CurrencyDisplay({
   return (
     <span
       className={cn(
-        showSign && isPositive && "text-green-600 dark:text-green-400",
-        showSign && isNegative && "text-red-600 dark:text-red-400",
-        className
+        showSign && isPositive && 'text-green-600 dark:text-green-400',
+        showSign && isNegative && 'text-red-600 dark:text-red-400',
+        className,
       )}
     >
-      {showSign && isPositive && "+"}
-      {showSign && isNegative && "-"}
+      {showSign && isPositive && '+'}
+      {showSign && isNegative && '-'}
       {formattedAmount}
     </span>
   );

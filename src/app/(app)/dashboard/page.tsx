@@ -1,15 +1,15 @@
-"use client";
+'use client';
 
-import { useAuth } from "@/hooks";
-import { useBalances } from "@/hooks/use-balances";
-import { useUserExpenses } from "@/hooks/use-expenses";
-import { BalanceCard } from "@/components/dashboard/balance-card";
-import { PeerBalanceList } from "@/components/dashboard/peer-balance-list";
-import { GroupBalanceList } from "@/components/dashboard/group-balance-list";
-import { RecentActivity } from "@/components/dashboard/recent-activity";
-import { PageLoader } from "@/components/shared/loading-spinner";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { BalanceCard } from '@/components/dashboard/balance-card';
+import { GroupBalanceList } from '@/components/dashboard/group-balance-list';
+import { PeerBalanceList } from '@/components/dashboard/peer-balance-list';
+import { RecentActivity } from '@/components/dashboard/recent-activity';
+import { PageLoader } from '@/components/shared/loading-spinner';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useAuth } from '@/hooks';
+import { useBalances } from '@/hooks/use-balances';
+import { useUserExpenses } from '@/hooks/use-expenses';
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -18,7 +18,7 @@ export default function DashboardPage() {
   const { data: balances, isLoading: balancesLoading } = useBalances(userId);
   const { data: expenses, isLoading: expensesLoading } = useUserExpenses(
     userId,
-    { limit: 5 }
+    { limit: 5 },
   );
 
   if (!userId) {
@@ -31,7 +31,7 @@ export default function DashboardPage() {
       <div>
         <h1 className="text-2xl font-bold">Dashboard</h1>
         <p className="text-muted-foreground">
-          Welcome back, {user?.name?.split(" ")[0] || "there"}!
+          Welcome back, {user?.name?.split(' ')[0] || 'there'}!
         </p>
       </div>
 
@@ -61,7 +61,7 @@ export default function DashboardPage() {
               <Skeleton className="h-5 w-40" />
             </CardHeader>
             <CardContent className="space-y-3">
-              {[1, 2, 3].map((i) => (
+              {[1, 2, 3].map(i => (
                 <div key={i} className="flex items-center justify-between py-2">
                   <div className="flex items-center gap-3">
                     <Skeleton className="h-6 w-6 rounded-full" />
@@ -86,7 +86,7 @@ export default function DashboardPage() {
               <Skeleton className="h-5 w-32" />
             </CardHeader>
             <CardContent className="space-y-3">
-              {[1, 2].map((i) => (
+              {[1, 2].map(i => (
                 <div key={i} className="flex items-center justify-between py-2">
                   <div className="flex items-center gap-3">
                     <Skeleton className="h-8 w-8 rounded-full" />
@@ -112,7 +112,7 @@ export default function DashboardPage() {
             <Skeleton className="h-5 w-32" />
           </CardHeader>
           <CardContent className="space-y-4">
-            {[1, 2, 3].map((i) => (
+            {[1, 2, 3].map(i => (
               <div key={i} className="flex items-center justify-between py-2">
                 <div className="flex items-center gap-3">
                   <Skeleton className="h-8 w-8 rounded-full" />

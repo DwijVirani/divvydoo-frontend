@@ -1,12 +1,11 @@
-"use client";
+'use client';
 
-import { useState, useEffect, useCallback } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { UserAvatar } from "@/components/shared/user-avatar";
-import { LoadingSpinner } from "@/components/shared/loading-spinner";
-import { Trash2, Crown } from "lucide-react";
+import { Crown, Trash2 } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
+
+import type { MemberWithUser } from '@/api/types.gen';
+import { LoadingSpinner } from '@/components/shared/loading-spinner';
+import { UserAvatar } from '@/components/shared/user-avatar';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -17,10 +16,12 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
-import { getGroupMembers, removeGroupMember } from "@/lib/api-client";
-import type { MemberWithUser } from "@/api/types.gen";
-import { useAuth } from "@/hooks";
+} from '@/components/ui/alert-dialog';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useAuth } from '@/hooks';
+import { getGroupMembers, removeGroupMember } from '@/lib/api-client';
 
 interface MemberListProps {
   groupId: string;
@@ -50,7 +51,7 @@ export function MemberList({
         setMembers(response.data);
       }
     } catch (err) {
-      console.error("Failed to fetch members:", err);
+      console.error('Failed to fetch members:', err);
     } finally {
       setIsLoading(false);
     }
@@ -66,10 +67,10 @@ export function MemberList({
       await removeGroupMember({
         path: { id: groupId, memberId },
       });
-      setMembers((prev) => prev.filter((m) => m.user_id !== memberId));
+      setMembers(prev => prev.filter(m => m.user_id !== memberId));
       onMemberRemoved?.();
     } catch (err) {
-      console.error("Failed to remove member:", err);
+      console.error('Failed to remove member:', err);
     } finally {
       setRemovingId(null);
     }
@@ -91,16 +92,13 @@ export function MemberList({
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="text-lg">
-          Members ({members.length})
-        </CardTitle>
+        <CardTitle className="text-lg">Members ({members.length})</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="space-y-3">
-          {members.map((member) => {
+          {members.map(member => {
             const isCurrentUser = member.user_id === currentUser?.user_id;
-            const memberName =
-              member.name || member.user_id || "Unknown";
+            const memberName = member.name || member.user_id || 'Unknown';
 
             return (
               <div
@@ -117,7 +115,7 @@ export function MemberList({
                           <span className="text-muted-foreground"> (You)</span>
                         )}
                       </span>
-                      {member.role === "admin" && (
+                      {member.role === 'admin' && (
                         <Badge variant="secondary" className="text-xs">
                           <Crown className="h-3 w-3 mr-1" />
                           Admin
@@ -132,7 +130,7 @@ export function MemberList({
                   </div>
                 </div>
 
-                {isAdmin && !isCurrentUser && member.role !== "admin" && (
+                {isAdmin && !isCurrentUser && member.role !== 'admin' && (
                   <AlertDialog>
                     <AlertDialogTrigger asChild>
                       <Button
@@ -149,8 +147,8 @@ export function MemberList({
                         <AlertDialogTitle>Remove member?</AlertDialogTitle>
                         <AlertDialogDescription>
                           Are you sure you want to remove {memberName} from this
-                          group? They will no longer have access to the group&apos;s
-                          expenses.
+                          group? They will no longer have access to the
+                          group&apos;s expenses.
                         </AlertDialogDescription>
                       </AlertDialogHeader>
                       <AlertDialogFooter>

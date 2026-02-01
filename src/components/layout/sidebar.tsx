@@ -1,22 +1,23 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import {
-  LayoutDashboard,
-  Users,
-  Receipt,
   ArrowLeftRight,
+  LayoutDashboard,
+  Receipt,
   User,
-} from "lucide-react";
-import { cn } from "@/lib/utils";
+  Users,
+} from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+
+import { cn } from '@/lib/utils';
 
 const navigation = [
-  { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { name: "Groups", href: "/groups", icon: Users },
-  { name: "Expenses", href: "/expenses", icon: Receipt },
-  { name: "Settlements", href: "/settlements", icon: ArrowLeftRight },
-  { name: "Profile", href: "/profile", icon: User },
+  { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
+  { name: 'Groups', href: '/groups', icon: Users },
+  { name: 'Expenses', href: '/expenses', icon: Receipt },
+  { name: 'Settlements', href: '/settlements', icon: ArrowLeftRight },
+  { name: 'Profile', href: '/profile', icon: User },
 ];
 
 export function Sidebar() {
@@ -36,18 +37,18 @@ export function Sidebar() {
 
         {/* Navigation */}
         <nav className="flex-1 px-3 py-4 space-y-1">
-          {navigation.map((item) => {
+          {navigation.map(item => {
             const isActive =
-              pathname === item.href || pathname.startsWith(item.href + "/");
+              pathname === item.href || pathname.startsWith(item.href + '/');
             return (
               <Link
                 key={item.name}
                 href={item.href}
                 className={cn(
-                  "flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors",
+                  'flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors',
                   isActive
-                    ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                    : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                    ? 'bg-sidebar-accent text-sidebar-accent-foreground'
+                    : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
                 )}
               >
                 <item.icon className="h-5 w-5" />

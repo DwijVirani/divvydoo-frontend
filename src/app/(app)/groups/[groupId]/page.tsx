@@ -1,20 +1,21 @@
-"use client";
+'use client';
 
-import { use } from "react";
-import Link from "next/link";
-import { ArrowLeft, Plus, Settings, Receipt } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { MemberList } from "@/components/groups/member-list";
-import { AddMemberDialog } from "@/components/groups/add-member-dialog";
-import { CurrencyDisplay } from "@/components/shared/currency-display";
-import { EmptyState } from "@/components/shared/empty-state";
-import { PageLoader } from "@/components/shared/loading-spinner";
-import { useGroup } from "@/hooks/use-groups";
-import { useGroupExpenses } from "@/hooks/use-expenses";
-import { useAuth } from "@/hooks";
+import { ArrowLeft, Plus, Receipt, Settings } from 'lucide-react';
+import Link from 'next/link';
+import { use } from 'react';
+
+import { AddMemberDialog } from '@/components/groups/add-member-dialog';
+import { MemberList } from '@/components/groups/member-list';
+import { CurrencyDisplay } from '@/components/shared/currency-display';
+import { EmptyState } from '@/components/shared/empty-state';
+import { PageLoader } from '@/components/shared/loading-spinner';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useAuth } from '@/hooks';
+import { useGroupExpenses } from '@/hooks/use-expenses';
+import { useGroup } from '@/hooks/use-groups';
 
 interface GroupDetailPageProps {
   params: Promise<{ groupId: string }>;
@@ -23,8 +24,13 @@ interface GroupDetailPageProps {
 export default function GroupDetailPage({ params }: GroupDetailPageProps) {
   const { groupId } = use(params);
   const { user } = useAuth();
-  const { data: group, isLoading: groupLoading, refetch: refetchGroup } = useGroup(groupId);
-  const { data: expenses, isLoading: expensesLoading } = useGroupExpenses(groupId);
+  const {
+    data: group,
+    isLoading: groupLoading,
+    refetch: refetchGroup,
+  } = useGroup(groupId);
+  const { data: expenses, isLoading: expensesLoading } =
+    useGroupExpenses(groupId);
 
   if (groupLoading) {
     return <PageLoader />;
@@ -48,10 +54,8 @@ export default function GroupDetailPage({ params }: GroupDetailPageProps) {
   }
 
   // Check if current user is admin
-  const currentMember = group.members?.find(
-    (m) => m.user_id === user?.user_id
-  );
-  const isAdmin = currentMember?.role === "admin";
+  const currentMember = group.members?.find(m => m.user_id === user?.user_id);
+  const isAdmin = currentMember?.role === 'admin';
 
   return (
     <div className="space-y-6">
@@ -66,11 +70,13 @@ export default function GroupDetailPage({ params }: GroupDetailPageProps) {
           </Button>
           <h1 className="text-2xl font-bold">{group.name}</h1>
           <p className="text-muted-foreground">
-            {group.members?.length || 0} members | {group.currency || "USD"}
+            {group.members?.length || 0} members | {group.currency || 'USD'}
           </p>
         </div>
         <div className="flex gap-2">
-          {isAdmin && <AddMemberDialog groupId={groupId} onMemberAdded={refetchGroup} />}
+          {isAdmin && (
+            <AddMemberDialog groupId={groupId} onMemberAdded={refetchGroup} />
+          )}
           <Button variant="outline" asChild>
             <Link href={`/groups/${groupId}/settings`}>
               <Settings className="mr-2 h-4 w-4" />
@@ -100,7 +106,7 @@ export default function GroupDetailPage({ params }: GroupDetailPageProps) {
           {expensesLoading ? (
             <Card>
               <CardContent className="py-6 space-y-4">
-                {[1, 2, 3].map((i) => (
+                {[1, 2, 3].map(i => (
                   <div key={i} className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <Skeleton className="h-8 w-8 rounded-full" />
@@ -137,7 +143,7 @@ export default function GroupDetailPage({ params }: GroupDetailPageProps) {
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
-                  {expenses.map((expense) => (
+                  {expenses.map(expense => (
                     <Link
                       key={expense.expense_id}
                       href={`/expenses/${expense.expense_id}`}
@@ -151,8 +157,10 @@ export default function GroupDetailPage({ params }: GroupDetailPageProps) {
                           <p className="text-sm font-medium">{expense.title}</p>
                           <p className="text-xs text-muted-foreground">
                             {expense.created_at
-                              ? new Date(expense.created_at).toLocaleDateString()
-                              : ""}
+                              ? new Date(
+                                  expense.created_at,
+                                ).toLocaleDateString()
+                              : ''}
                           </p>
                         </div>
                       </div>

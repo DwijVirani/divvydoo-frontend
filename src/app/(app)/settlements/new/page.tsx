@@ -1,10 +1,11 @@
-import { Suspense } from "react";
-import { SettlementForm } from "@/components/settlements/settlement-form";
-import { PageLoader } from "@/components/shared/loading-spinner";
+import { Suspense } from 'react';
+
+import { SettlementForm } from '@/components/settlements/settlement-form';
+import { PageLoader } from '@/components/shared/loading-spinner';
 
 export const metadata = {
-  title: "Record Payment - DivvyDoo",
-  description: "Record a payment to settle up with friends",
+  title: 'Record Payment - DivvyDoo',
+  description: 'Record a payment to settle up with friends',
 };
 
 export default function NewSettlementPage() {

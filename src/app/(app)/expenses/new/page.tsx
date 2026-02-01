@@ -1,10 +1,11 @@
-import { Suspense } from "react";
-import { ExpenseForm } from "@/components/expenses/expense-form";
-import { PageLoader } from "@/components/shared/loading-spinner";
+import { Suspense } from 'react';
+
+import { ExpenseForm } from '@/components/expenses/expense-form';
+import { PageLoader } from '@/components/shared/loading-spinner';
 
 export const metadata = {
-  title: "Add Expense - DivvyDoo",
-  description: "Add a new expense",
+  title: 'Add Expense - DivvyDoo',
+  description: 'Add a new expense',
 };
 
 export default function NewExpensePage() {

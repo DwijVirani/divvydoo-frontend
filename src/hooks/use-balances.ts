@@ -1,8 +1,9 @@
-"use client";
+'use client';
 
-import { useState, useEffect, useCallback } from "react";
-import { getUserBalances } from "@/lib/api-client";
-import type { UserBalanceSummary } from "@/api/types.gen";
+import { useCallback, useEffect, useState } from 'react';
+
+import type { UserBalanceSummary } from '@/api/types.gen';
+import { getUserBalances } from '@/lib/api-client';
 
 export function useBalances(userId: string | undefined) {
   const [data, setData] = useState<UserBalanceSummary | null>(null);
@@ -27,11 +28,12 @@ export function useBalances(userId: string | undefined) {
         setData(response.data);
       } else if (response.error) {
         setError(
-          (response.error as { error?: string })?.error || "Failed to fetch balances"
+          (response.error as { error?: string })?.error ||
+            'Failed to fetch balances',
         );
       }
     } catch {
-      setError("Failed to fetch balances");
+      setError('Failed to fetch balances');
     } finally {
       setIsLoading(false);
     }
