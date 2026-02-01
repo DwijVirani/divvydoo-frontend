@@ -28,7 +28,7 @@ export function useUserGroups() {
         );
         setData([]);
       }
-    } catch (err) {
+    } catch (_err) {
       setError('Failed to fetch groups');
       setData([]);
     } finally {

@@ -9,11 +9,6 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
-interface Participant {
-  user_id: string;
-  name: string;
-}
-
 interface PayerSelectorProps {
   participants: MemberWithUser[];
   totalAmount: number;
@@ -50,7 +45,7 @@ export function PayerSelector({
       });
       setMultiplePayments(payments);
     }
-  }, []);
+  }, [value]);
 
   // Update parent when selection changes
   useEffect(() => {

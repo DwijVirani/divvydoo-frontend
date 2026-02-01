@@ -108,7 +108,7 @@ export function SettlementForm() {
     if (suggestedAmount > 0 && form.getValues('amount') === 0) {
       form.setValue('amount', suggestedAmount);
     }
-  }, [suggestedAmount]);
+  }, [suggestedAmount, form]);
 
   async function onSubmit(values: SettlementFormValues) {
     if (!user?.user_id) {

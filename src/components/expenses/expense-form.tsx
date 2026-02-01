@@ -51,11 +51,6 @@ const expenseSchema = z.object({
 
 type ExpenseFormValues = z.infer<typeof expenseSchema>;
 
-interface Participant {
-  user_id: string;
-  name: string;
-}
-
 export function ExpenseForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -138,8 +133,9 @@ export function ExpenseForm() {
   // Update payer amount when total changes
   useEffect(() => {
     if (paidBy.length === 1) {
-      setPaidBy([{ ...paidBy[0], amount: watchAmount || 0 }]);
+      setPaidBy(prev => [{ ...prev[0], amount: watchAmount || 0 }]);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [watchAmount]);
 
   // Memoize the split change handler

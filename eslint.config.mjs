@@ -13,9 +13,11 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
-  ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
     ignores: ["src/api/**/*.gen.ts", "src/api/core/**/*.ts"],
+  },
+  ...compat.extends("next/core-web-vitals", "next/typescript"),
+  {
     plugins: {
 			'simple-import-sort': simpleImportSort,
 			'unused-imports': unusedImports,

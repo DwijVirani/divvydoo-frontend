@@ -57,7 +57,7 @@ export function SplitSelector({
       });
       setCustomValues(values);
     }
-  }, []);
+  }, [value.details]);
 
   // Update parent when split changes
   useEffect(() => {
