@@ -1,8 +1,8 @@
-import { GroupForm } from "@/components/groups/group-form";
+import { GroupForm } from '@/components/groups/group-form';
 
 export const metadata = {
-  title: "Create Group - DivvyDoo",
-  description: "Create a new expense sharing group",
+  title: 'Create Group - DivvyDoo',
+  description: 'Create a new expense sharing group',
 };
 
 export default function NewGroupPage() {

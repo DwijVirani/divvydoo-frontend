@@ -1,31 +1,14 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { Loader2, Save, LogOut } from "lucide-react";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Loader2, LogOut, Save } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Separator } from "@/components/ui/separator";
+import { UserAvatar } from '@/components/shared/user-avatar';
+import { Alert, AlertDescription } from '@/components/ui/alert';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -36,14 +19,31 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
-import { UserAvatar } from "@/components/shared/user-avatar";
-import { useAuthStore } from "@/stores/auth-store";
-import { updateUser } from "@/lib/api-client";
+} from '@/components/ui/alert-dialog';
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Separator } from '@/components/ui/separator';
+import { updateUser } from '@/lib/api-client';
+import { useAuthStore } from '@/stores/auth-store';
 
 const profileSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
-  email: z.string().email("Please enter a valid email address"),
+  name: z.string().min(2, 'Name must be at least 2 characters'),
+  email: z.string().email('Please enter a valid email address'),
   phone: z.string().optional(),
 });
 
@@ -59,9 +59,9 @@ export default function ProfilePage() {
   const form = useForm<ProfileFormValues>({
     resolver: zodResolver(profileSchema),
     defaultValues: {
-      name: user?.name ?? "",
-      email: user?.email ?? "",
-      phone: user?.phone ?? "",
+      name: user?.name ?? '',
+      email: user?.email ?? '',
+      phone: user?.phone ?? '',
     },
   });
 
@@ -84,15 +84,15 @@ export default function ProfilePage() {
 
       if (response.data) {
         setUser(response.data);
-        setSuccess("Profile updated successfully");
+        setSuccess('Profile updated successfully');
       } else if (response.error) {
         setError(
           (response.error as { error?: string })?.error ||
-            "Failed to update profile"
+            'Failed to update profile',
         );
       }
     } catch {
-      setError("An unexpected error occurred. Please try again.");
+      setError('An unexpected error occurred. Please try again.');
     } finally {
       setIsLoading(false);
     }
@@ -100,7 +100,7 @@ export default function ProfilePage() {
 
   function handleLogout() {
     logout();
-    router.push("/login");
+    router.push('/login');
   }
 
   return (
@@ -117,7 +117,7 @@ export default function ProfilePage() {
           <div className="flex items-center gap-4">
             <UserAvatar name={user?.name} size="lg" />
             <div>
-              <CardTitle>{user?.name || "User"}</CardTitle>
+              <CardTitle>{user?.name || 'User'}</CardTitle>
               <CardDescription>{user?.email}</CardDescription>
             </div>
           </div>
@@ -208,7 +208,7 @@ export default function ProfilePage() {
             <span className="text-sm">
               {user?.created_at
                 ? new Date(user.created_at).toLocaleDateString()
-                : "Unknown"}
+                : 'Unknown'}
             </span>
           </div>
         </CardContent>
@@ -239,8 +239,8 @@ export default function ProfilePage() {
                 <AlertDialogHeader>
                   <AlertDialogTitle>Sign out?</AlertDialogTitle>
                   <AlertDialogDescription>
-                    Are you sure you want to sign out? You&apos;ll need to sign in
-                    again to access your account.
+                    Are you sure you want to sign out? You&apos;ll need to sign
+                    in again to access your account.
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>

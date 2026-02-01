@@ -1,9 +1,10 @@
-"use client";
+'use client';
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { useAuthStore } from "@/stores/auth-store";
-import { AppShell } from "@/components/layout/app-shell";
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+
+import { AppShell } from '@/components/layout/app-shell';
+import { useAuthStore } from '@/stores/auth-store';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -12,7 +13,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     // Redirect to login if not authenticated
     if (isHydrated && !isAuthenticated) {
-      router.replace("/login");
+      router.replace('/login');
     }
   }, [isAuthenticated, isHydrated, router]);
 

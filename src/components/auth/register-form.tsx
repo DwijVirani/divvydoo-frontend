@@ -1,15 +1,15 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { Loader2 } from "lucide-react";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Loader2 } from 'lucide-react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
 import {
   Form,
   FormControl,
@@ -17,40 +17,40 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/ui/form";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { useAuthStore } from "@/stores/auth-store";
-import { createUser, login } from "@/lib/api-client";
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { createUser, login } from '@/lib/api-client';
+import { useAuthStore } from '@/stores/auth-store';
 
 const registerSchema = z
   .object({
-    name: z.string().min(2, "Name must be at least 2 characters"),
-    email: z.string().email("Please enter a valid email address"),
-    password: z.string().min(8, "Password must be at least 8 characters"),
+    name: z.string().min(2, 'Name must be at least 2 characters'),
+    email: z.string().email('Please enter a valid email address'),
+    password: z.string().min(8, 'Password must be at least 8 characters'),
     confirmPassword: z.string(),
     phone: z.string().optional(),
   })
-  .refine((data) => data.password === data.confirmPassword, {
+  .refine(data => data.password === data.confirmPassword, {
     message: "Passwords don't match",
-    path: ["confirmPassword"],
+    path: ['confirmPassword'],
   });
 
 type RegisterFormValues = z.infer<typeof registerSchema>;
 
 export function RegisterForm() {
   const router = useRouter();
-  const loginAction = useAuthStore((state) => state.login);
+  const loginAction = useAuthStore(state => state.login);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
   const form = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
-      name: "",
-      email: "",
-      password: "",
-      confirmPassword: "",
-      phone: "",
+      name: '',
+      email: '',
+      password: '',
+      confirmPassword: '',
+      phone: '',
     },
   });
 
@@ -72,7 +72,7 @@ export function RegisterForm() {
       if (createResponse.error) {
         setError(
           (createResponse.error as { error?: string })?.error ||
-            "Failed to create account"
+            'Failed to create account',
         );
         return;
       }
@@ -87,13 +87,13 @@ export function RegisterForm() {
 
       if (loginResponse.data?.token && loginResponse.data?.user) {
         loginAction(loginResponse.data.token, loginResponse.data.user);
-        router.push("/dashboard");
+        router.push('/dashboard');
       } else {
         // Registration succeeded but login failed - redirect to login page
-        router.push("/login");
+        router.push('/login');
       }
     } catch {
-      setError("An unexpected error occurred. Please try again.");
+      setError('An unexpected error occurred. Please try again.');
     } finally {
       setIsLoading(false);
     }
@@ -218,7 +218,7 @@ export function RegisterForm() {
       </Form>
 
       <p className="text-center text-sm text-muted-foreground">
-        Already have an account?{" "}
+        Already have an account?{' '}
         <Link href="/login" className="text-primary hover:underline">
           Sign in
         </Link>

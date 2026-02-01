@@ -1,32 +1,34 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { Sidebar } from "./sidebar";
-import { Header } from "./header";
-import { MobileNav } from "./mobile-nav";
+import {
+  ArrowLeftRight,
+  LayoutDashboard,
+  Receipt,
+  User,
+  Users,
+} from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useState } from 'react';
+
 import {
   Sheet,
   SheetContent,
   SheetHeader,
   SheetTitle,
-} from "@/components/ui/sheet";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import {
-  LayoutDashboard,
-  Users,
-  Receipt,
-  ArrowLeftRight,
-  User,
-} from "lucide-react";
-import { cn } from "@/lib/utils";
+} from '@/components/ui/sheet';
+import { cn } from '@/lib/utils';
+
+import { Header } from './header';
+import { MobileNav } from './mobile-nav';
+import { Sidebar } from './sidebar';
 
 const navigation = [
-  { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { name: "Groups", href: "/groups", icon: Users },
-  { name: "Expenses", href: "/expenses", icon: Receipt },
-  { name: "Settlements", href: "/settlements", icon: ArrowLeftRight },
-  { name: "Profile", href: "/profile", icon: User },
+  { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
+  { name: 'Groups', href: '/groups', icon: Users },
+  { name: 'Expenses', href: '/expenses', icon: Receipt },
+  { name: 'Settlements', href: '/settlements', icon: ArrowLeftRight },
+  { name: 'Profile', href: '/profile', icon: User },
 ];
 
 interface AppShellProps {
@@ -51,19 +53,19 @@ export function AppShell({ children }: AppShellProps) {
             </SheetTitle>
           </SheetHeader>
           <nav className="px-3 py-4 space-y-1">
-            {navigation.map((item) => {
+            {navigation.map(item => {
               const isActive =
-                pathname === item.href || pathname.startsWith(item.href + "/");
+                pathname === item.href || pathname.startsWith(item.href + '/');
               return (
                 <Link
                   key={item.name}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={cn(
-                    "flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors",
+                    'flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors',
                     isActive
-                      ? "bg-accent text-accent-foreground"
-                      : "text-foreground hover:bg-accent hover:text-accent-foreground"
+                      ? 'bg-accent text-accent-foreground'
+                      : 'text-foreground hover:bg-accent hover:text-accent-foreground',
                   )}
                 >
                   <item.icon className="h-5 w-5" />

@@ -1,9 +1,10 @@
-"use client";
+'use client';
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CurrencyDisplay } from "@/components/shared/currency-display";
-import { TrendingUp, TrendingDown, Equal } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Equal, TrendingDown, TrendingUp } from 'lucide-react';
+
+import { CurrencyDisplay } from '@/components/shared/currency-display';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { cn } from '@/lib/utils';
 
 interface BalanceCardProps {
   totalBalance: number;
@@ -12,7 +13,7 @@ interface BalanceCardProps {
 
 export function BalanceCard({
   totalBalance,
-  currency = "USD",
+  currency = 'USD',
 }: BalanceCardProps) {
   const isPositive = totalBalance > 0;
   const isNegative = totalBalance < 0;
@@ -29,10 +30,10 @@ export function BalanceCard({
         <div className="flex items-center gap-3">
           <div
             className={cn(
-              "rounded-full p-2",
-              isPositive && "bg-green-100 dark:bg-green-900",
-              isNegative && "bg-red-100 dark:bg-red-900",
-              isZero && "bg-muted"
+              'rounded-full p-2',
+              isPositive && 'bg-green-100 dark:bg-green-900',
+              isNegative && 'bg-red-100 dark:bg-red-900',
+              isZero && 'bg-muted',
             )}
           >
             {isPositive && (
@@ -46,9 +47,9 @@ export function BalanceCard({
           <div>
             <p
               className={cn(
-                "text-2xl font-bold",
-                isPositive && "text-green-600 dark:text-green-400",
-                isNegative && "text-red-600 dark:text-red-400"
+                'text-2xl font-bold',
+                isPositive && 'text-green-600 dark:text-green-400',
+                isNegative && 'text-red-600 dark:text-red-400',
               )}
             >
               <CurrencyDisplay
@@ -58,8 +59,8 @@ export function BalanceCard({
               />
             </p>
             <p className="text-sm text-muted-foreground">
-              {isPositive && "You are owed"}
-              {isNegative && "You owe"}
+              {isPositive && 'You are owed'}
+              {isNegative && 'You owe'}
               {isZero && "You're all settled up!"}
             </p>
           </div>

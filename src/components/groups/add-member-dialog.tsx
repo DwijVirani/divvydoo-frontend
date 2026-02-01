@@ -1,13 +1,14 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { Loader2, UserPlus, Search, Check } from "lucide-react";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Check, Loader2, Search, UserPlus } from 'lucide-react';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import type { UserLookupResult } from '@/api/types.gen';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -16,22 +17,21 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
+} from '@/components/ui/dialog';
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
   FormMessage,
-  FormDescription,
-} from "@/components/ui/form";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { addGroupMember, lookupUser } from "@/lib/api-client";
-import type { UserLookupResult } from "@/api/types.gen";
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { addGroupMember, lookupUser } from '@/lib/api-client';
 
 const addMemberSchema = z.object({
-  query: z.string().min(1, "Email or phone number is required"),
+  query: z.string().min(1, 'Email or phone number is required'),
 });
 
 type AddMemberFormValues = z.infer<typeof addMemberSchema>;
@@ -54,7 +54,7 @@ export function AddMemberDialog({
   const form = useForm<AddMemberFormValues>({
     resolver: zodResolver(addMemberSchema),
     defaultValues: {
-      query: "",
+      query: '',
     },
   });
 
@@ -72,14 +72,14 @@ export function AddMemberDialog({
         setFoundUser(response.data);
       } else if (response.error) {
         const errorMsg = (response.error as { error?: string })?.error;
-        if (errorMsg?.includes("not found")) {
-          setError("No user found with this email or phone number");
+        if (errorMsg?.includes('not found')) {
+          setError('No user found with this email or phone number');
         } else {
-          setError(errorMsg || "Failed to find user");
+          setError(errorMsg || 'Failed to find user');
         }
       }
     } catch {
-      setError("An unexpected error occurred. Please try again.");
+      setError('An unexpected error occurred. Please try again.');
     } finally {
       setIsSearching(false);
     }
@@ -96,7 +96,7 @@ export function AddMemberDialog({
         path: { id: groupId },
         body: {
           user_id: foundUser.user_id,
-          role: "member",
+          role: 'member',
         },
       });
 
@@ -107,11 +107,12 @@ export function AddMemberDialog({
         onMemberAdded?.();
       } else if (response.error) {
         setError(
-          (response.error as { error?: string })?.error || "Failed to add member"
+          (response.error as { error?: string })?.error ||
+            'Failed to add member',
         );
       }
     } catch {
-      setError("An unexpected error occurred. Please try again.");
+      setError('An unexpected error occurred. Please try again.');
     } finally {
       setIsAdding(false);
     }
@@ -216,11 +217,7 @@ export function AddMemberDialog({
                 Cancel
               </Button>
               {foundUser && (
-                <Button
-                  type="button"
-                  onClick={onAddMember}
-                  disabled={isAdding}
-                >
+                <Button type="button" onClick={onAddMember} disabled={isAdding}>
                   {isAdding ? (
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                   ) : (

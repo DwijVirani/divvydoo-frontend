@@ -1,14 +1,17 @@
-"use client";
+'use client';
 
-import { useState, useEffect } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { Loader2 } from "lucide-react";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Loader2 } from 'lucide-react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { CurrencyDisplay } from '@/components/shared/currency-display';
+import { UserAvatar } from '@/components/shared/user-avatar';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Form,
   FormControl,
@@ -16,58 +19,48 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/ui/form";
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { UserAvatar } from "@/components/shared/user-avatar";
-import { CurrencyDisplay } from "@/components/shared/currency-display";
-import { useAuth, useBalances } from "@/hooks";
-import { createSettlement } from "@/lib/api-client";
+} from '@/components/ui/select';
+import { useAuth, useBalances } from '@/hooks';
+import { createSettlement } from '@/lib/api-client';
 
 const currencies = [
-  { value: "USD", label: "USD" },
-  { value: "EUR", label: "EUR" },
-  { value: "GBP", label: "GBP" },
-  { value: "INR", label: "INR" },
-  { value: "CAD", label: "CAD" },
-  { value: "AUD", label: "AUD" },
+  { value: 'USD', label: 'USD' },
+  { value: 'EUR', label: 'EUR' },
+  { value: 'GBP', label: 'GBP' },
+  { value: 'INR', label: 'INR' },
+  { value: 'CAD', label: 'CAD' },
+  { value: 'AUD', label: 'AUD' },
 ];
 
 const paymentMethods = [
-  { value: "cash", label: "Cash" },
-  { value: "bank_transfer", label: "Bank Transfer" },
-  { value: "upi", label: "UPI" },
-  { value: "paypal", label: "PayPal" },
-  { value: "venmo", label: "Venmo" },
-  { value: "other", label: "Other" },
+  { value: 'cash', label: 'Cash' },
+  { value: 'bank_transfer', label: 'Bank Transfer' },
+  { value: 'upi', label: 'UPI' },
+  { value: 'paypal', label: 'PayPal' },
+  { value: 'venmo', label: 'Venmo' },
+  { value: 'other', label: 'Other' },
 ];
 
 const settlementSchema = z.object({
   to_user_id: z.string().min(1, "Please select who you're paying"),
-  amount: z.number().positive("Amount must be greater than 0"),
-  currency: z.string().min(1, "Currency is required"),
-  method: z.enum([
-    "cash",
-    "bank_transfer",
-    "upi",
-    "paypal",
-    "venmo",
-    "other",
-  ]),
+  amount: z.number().positive('Amount must be greater than 0'),
+  currency: z.string().min(1, 'Currency is required'),
+  method: z.enum(['cash', 'bank_transfer', 'upi', 'paypal', 'venmo', 'other']),
   description: z.string().optional(),
 });
 
 type SettlementFormValues = z.infer<typeof settlementSchema>;
 
 // Add Textarea to shadcn imports if not available
-function TextareaFallback(props: React.ComponentProps<"textarea">) {
+function TextareaFallback(props: React.ComponentProps<'textarea'>) {
   return (
     <textarea
       className="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
@@ -87,37 +80,39 @@ export function SettlementForm() {
 
   // Get people you owe money to
   const peopleYouOwe =
-    balances?.peer_balances?.filter((p) => (p.balance ?? 0) < 0) ?? [];
+    balances?.peer_balances?.filter(p => (p.balance ?? 0) < 0) ?? [];
 
-  const preSelectedUser = searchParams.get("to");
+  const preSelectedUser = searchParams.get('to');
 
   const form = useForm<SettlementFormValues>({
     resolver: zodResolver(settlementSchema),
     defaultValues: {
-      to_user_id: preSelectedUser ?? "",
+      to_user_id: preSelectedUser ?? '',
       amount: 0,
-      currency: balances?.currency ?? "USD",
-      method: "cash",
-      description: "",
+      currency: balances?.currency ?? 'USD',
+      method: 'cash',
+      description: '',
     },
   });
 
-  const watchToUser = form.watch("to_user_id");
+  const watchToUser = form.watch('to_user_id');
 
   // Get suggested amount when user is selected
-  const selectedPeer = peopleYouOwe.find((p) => p.peer_id === watchToUser);
-  const suggestedAmount = selectedPeer ? Math.abs(selectedPeer.balance ?? 0) : 0;
+  const selectedPeer = peopleYouOwe.find(p => p.peer_id === watchToUser);
+  const suggestedAmount = selectedPeer
+    ? Math.abs(selectedPeer.balance ?? 0)
+    : 0;
 
   // Update amount when user changes
   useEffect(() => {
-    if (suggestedAmount > 0 && form.getValues("amount") === 0) {
-      form.setValue("amount", suggestedAmount);
+    if (suggestedAmount > 0 && form.getValues('amount') === 0) {
+      form.setValue('amount', suggestedAmount);
     }
-  }, [suggestedAmount]);
+  }, [suggestedAmount, form]);
 
   async function onSubmit(values: SettlementFormValues) {
     if (!user?.user_id) {
-      setError("You must be logged in to create a settlement");
+      setError('You must be logged in to create a settlement');
       return;
     }
 
@@ -137,15 +132,15 @@ export function SettlementForm() {
       });
 
       if (response.data?.settlement_id) {
-        router.push("/settlements");
+        router.push('/settlements');
       } else if (response.error) {
         setError(
           (response.error as { error?: string })?.error ||
-            "Failed to create settlement"
+            'Failed to create settlement',
         );
       }
     } catch {
-      setError("An unexpected error occurred. Please try again.");
+      setError('An unexpected error occurred. Please try again.');
     } finally {
       setIsLoading(false);
     }
@@ -186,12 +181,12 @@ export function SettlementForm() {
                           No outstanding balances
                         </SelectItem>
                       ) : (
-                        peopleYouOwe.map((peer) => (
+                        peopleYouOwe.map(peer => (
                           <SelectItem key={peer.peer_id} value={peer.peer_id!}>
                             <div className="flex items-center gap-2">
                               <span>{peer.peer_name ?? peer.peer_id}</span>
                               <span className="text-muted-foreground">
-                                (You owe{" "}
+                                (You owe{' '}
                                 <CurrencyDisplay
                                   amount={Math.abs(peer.balance ?? 0)}
                                   currency={balances?.currency}
@@ -266,7 +261,7 @@ export function SettlementForm() {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {currencies.map((c) => (
+                        {currencies.map(c => (
                           <SelectItem key={c.value} value={c.value}>
                             {c.label}
                           </SelectItem>
@@ -295,7 +290,7 @@ export function SettlementForm() {
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {paymentMethods.map((m) => (
+                      {paymentMethods.map(m => (
                         <SelectItem key={m.value} value={m.value}>
                           {m.label}
                         </SelectItem>
@@ -314,10 +309,7 @@ export function SettlementForm() {
                 <FormItem>
                   <FormLabel>Note (Optional)</FormLabel>
                   <FormControl>
-                    <TextareaFallback
-                      placeholder="Add a note..."
-                      {...field}
-                    />
+                    <TextareaFallback placeholder="Add a note..." {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

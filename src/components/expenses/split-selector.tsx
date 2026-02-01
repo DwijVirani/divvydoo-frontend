@@ -1,34 +1,34 @@
-"use client";
+'use client';
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from 'react';
+
+import type {
+  ExpenseSplit,
+  MemberWithUser,
+  SplitDetail,
+} from '@/api/types.gen';
+import { UserAvatar } from '@/components/shared/user-avatar';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { UserAvatar } from "@/components/shared/user-avatar";
-import type { SplitDetail, ExpenseSplit } from "@/api/types.gen";
-
-interface Participant {
-  user_id: string;
-  name: string;
-}
+} from '@/components/ui/select';
 
 interface SplitSelectorProps {
-  participants: Participant[];
+  participants: MemberWithUser[];
   totalAmount: number;
   currency: string;
   value: ExpenseSplit;
   onChange: (split: ExpenseSplit) => void;
 }
 
-type SplitType = "equal" | "exact" | "percentage" | "shares";
+type SplitType = 'equal' | 'exact' | 'percentage' | 'shares';
 
 export function SplitSelector({
   participants,
@@ -38,10 +38,13 @@ export function SplitSelector({
   onChange,
 }: SplitSelectorProps) {
   const [splitType, setSplitType] = useState<SplitType>(
-    (value.type as SplitType) || "equal"
+    (value.type as SplitType) || 'equal',
   );
   const [selectedParticipants, setSelectedParticipants] = useState<Set<string>>(
-    new Set(value.details?.map((d) => d.user_id) ?? participants.map((p) => p.user_id))
+    new Set(
+      value.details?.map(d => d.user_id) ??
+        participants.map(p => p.user_id).filter((id): id is string => !!id),
+    ),
   );
   const [customValues, setCustomValues] = useState<Record<string, number>>({});
 
@@ -49,26 +52,27 @@ export function SplitSelector({
   useEffect(() => {
     if (value.details) {
       const values: Record<string, number> = {};
-      value.details.forEach((d) => {
+      value.details.forEach(d => {
         values[d.user_id] = d.value;
       });
       setCustomValues(values);
     }
-  }, []);
+  }, [value.details]);
 
   // Update parent when split changes
   useEffect(() => {
     const selectedArray = Array.from(selectedParticipants);
     let details: SplitDetail[] = [];
 
-    if (splitType === "equal") {
-      const perPerson = selectedArray.length > 0 ? totalAmount / selectedArray.length : 0;
-      details = selectedArray.map((userId) => ({
+    if (splitType === 'equal') {
+      const perPerson =
+        selectedArray.length > 0 ? totalAmount / selectedArray.length : 0;
+      details = selectedArray.map(userId => ({
         user_id: userId,
         value: perPerson,
       }));
     } else {
-      details = selectedArray.map((userId) => ({
+      details = selectedArray.map(userId => ({
         user_id: userId,
         value: customValues[userId] ?? 0,
       }));
@@ -80,8 +84,9 @@ export function SplitSelector({
     });
   }, [splitType, selectedParticipants, customValues, totalAmount, onChange]);
 
-  const toggleParticipant = (userId: string) => {
+  const toggleParticipant = (userId: string | undefined) => {
     const newSelected = new Set(selectedParticipants);
+    if (!userId) return;
     if (newSelected.has(userId)) {
       newSelected.delete(userId);
     } else {
@@ -90,44 +95,46 @@ export function SplitSelector({
     setSelectedParticipants(newSelected);
   };
 
-  const updateCustomValue = (userId: string, value: number) => {
-    setCustomValues((prev) => ({
+  const updateCustomValue = (userId: string | undefined, value: number) => {
+    if (!userId) return;
+    setCustomValues(prev => ({
       ...prev,
       [userId]: value,
     }));
   };
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
       currency,
     }).format(amount);
   };
 
   // Calculate display values based on split type
   const getDisplayValue = (userId: string): string => {
-    if (!selectedParticipants.has(userId)) return "-";
+    if (!selectedParticipants.has(userId)) return '-';
 
     const count = selectedParticipants.size;
 
     switch (splitType) {
-      case "equal":
-        return count > 0 ? formatCurrency(totalAmount / count) : "-";
-      case "exact":
+      case 'equal':
+        return count > 0 ? formatCurrency(totalAmount / count) : '-';
+      case 'exact':
         return formatCurrency(customValues[userId] ?? 0);
-      case "percentage":
+      case 'percentage':
         const pct = customValues[userId] ?? 0;
         return `${pct}% (${formatCurrency((totalAmount * pct) / 100)})`;
-      case "shares":
+      case 'shares':
         const totalShares = Array.from(selectedParticipants).reduce(
           (sum, id) => sum + (customValues[id] ?? 0),
-          0
+          0,
         );
         const shares = customValues[userId] ?? 0;
-        const shareAmount = totalShares > 0 ? (totalAmount * shares) / totalShares : 0;
+        const shareAmount =
+          totalShares > 0 ? (totalAmount * shares) / totalShares : 0;
         return `${shares} shares (${formatCurrency(shareAmount)})`;
       default:
-        return "-";
+        return '-';
     }
   };
 
@@ -141,7 +148,7 @@ export function SplitSelector({
           <Label>Split Type</Label>
           <Select
             value={splitType}
-            onValueChange={(v) => setSplitType(v as SplitType)}
+            onValueChange={v => setSplitType(v as SplitType)}
           >
             <SelectTrigger>
               <SelectValue />
@@ -158,7 +165,8 @@ export function SplitSelector({
         <div className="space-y-2">
           <Label>Participants</Label>
           <div className="space-y-2 rounded-md border p-3">
-            {participants.map((participant) => {
+            {participants.map(participant => {
+              if (!participant.user_id) return null;
               const isSelected = selectedParticipants.has(participant.user_id);
 
               return (
@@ -169,31 +177,33 @@ export function SplitSelector({
                   <div className="flex items-center gap-3">
                     <Checkbox
                       checked={isSelected}
-                      onCheckedChange={() => toggleParticipant(participant.user_id)}
+                      onCheckedChange={() =>
+                        toggleParticipant(participant.user_id)
+                      }
                     />
                     <UserAvatar name={participant.name} size="sm" />
                     <span className="text-sm">{participant.name}</span>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    {splitType !== "equal" && isSelected && (
+                    {splitType !== 'equal' && isSelected && (
                       <Input
                         type="number"
                         min="0"
-                        step={splitType === "percentage" ? "1" : "0.01"}
+                        step={splitType === 'percentage' ? '1' : '0.01'}
                         className="w-24 h-8 text-sm"
                         placeholder={
-                          splitType === "exact"
-                            ? "0.00"
-                            : splitType === "percentage"
-                            ? "0%"
-                            : "0"
+                          splitType === 'exact'
+                            ? '0.00'
+                            : splitType === 'percentage'
+                              ? '0%'
+                              : '0'
                         }
-                        value={customValues[participant.user_id] ?? ""}
-                        onChange={(e) =>
+                        value={customValues[participant.user_id] ?? ''}
+                        onChange={e =>
                           updateCustomValue(
                             participant.user_id,
-                            parseFloat(e.target.value) || 0
+                            parseFloat(e.target.value) || 0,
                           )
                         }
                       />
@@ -208,25 +218,26 @@ export function SplitSelector({
           </div>
         </div>
 
-        {splitType !== "equal" && (
+        {splitType !== 'equal' && (
           <div className="text-sm text-muted-foreground">
-            {splitType === "exact" && (
+            {splitType === 'exact' && (
               <p>
-                Total: {formatCurrency(
+                Total:{' '}
+                {formatCurrency(
                   Array.from(selectedParticipants).reduce(
                     (sum, id) => sum + (customValues[id] ?? 0),
-                    0
-                  )
-                )}{" "}
+                    0,
+                  ),
+                )}{' '}
                 / {formatCurrency(totalAmount)}
               </p>
             )}
-            {splitType === "percentage" && (
+            {splitType === 'percentage' && (
               <p>
-                Total:{" "}
+                Total:{' '}
                 {Array.from(selectedParticipants).reduce(
                   (sum, id) => sum + (customValues[id] ?? 0),
-                  0
+                  0,
                 )}
                 % / 100%
               </p>

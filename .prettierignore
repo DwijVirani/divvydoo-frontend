@@ -3,3 +3,4 @@ public
 src/aws-exports.js
 aws-exports.js
 .next
+src/api

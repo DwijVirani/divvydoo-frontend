@@ -1,14 +1,16 @@
-"use client";
+'use client';
 
-import { useState, useEffect, useCallback } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { Loader2 } from "lucide-react";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Loader2 } from 'lucide-react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useCallback, useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import type { ExpenseSplit, MemberWithUser, PaidByItem } from '@/api/types.gen';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Form,
   FormControl,
@@ -16,44 +18,38 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/ui/form";
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { SplitSelector } from "./split-selector";
-import { PayerSelector } from "./payer-selector";
-import { useAuth, useBalances } from "@/hooks";
-import { createExpense, getGroupMembers, getUser } from "@/lib/api-client";
-import type { ExpenseSplit, PaidByItem, GroupMember } from "@/api/types.gen";
+} from '@/components/ui/select';
+import { useAuth, useBalances } from '@/hooks';
+import { createExpense, getGroupMembers } from '@/lib/api-client';
+
+import { PayerSelector } from './payer-selector';
+import { SplitSelector } from './split-selector';
 
 const currencies = [
-  { value: "USD", label: "USD" },
-  { value: "EUR", label: "EUR" },
-  { value: "GBP", label: "GBP" },
-  { value: "INR", label: "INR" },
-  { value: "CAD", label: "CAD" },
-  { value: "AUD", label: "AUD" },
+  { value: 'USD', label: 'USD' },
+  { value: 'EUR', label: 'EUR' },
+  { value: 'GBP', label: 'GBP' },
+  { value: 'INR', label: 'INR' },
+  { value: 'CAD', label: 'CAD' },
+  { value: 'AUD', label: 'AUD' },
 ];
 
 const expenseSchema = z.object({
-  title: z.string().min(1, "Title is required"),
-  amount: z.number().positive("Amount must be greater than 0"),
-  currency: z.string().min(1, "Currency is required"),
+  title: z.string().min(1, 'Title is required'),
+  amount: z.number().positive('Amount must be greater than 0'),
+  currency: z.string().min(1, 'Currency is required'),
   group_id: z.string().optional(),
 });
 
 type ExpenseFormValues = z.infer<typeof expenseSchema>;
-
-interface Participant {
-  user_id: string;
-  name: string;
-}
 
 export function ExpenseForm() {
   const router = useRouter();
@@ -61,16 +57,16 @@ export function ExpenseForm() {
   const { user } = useAuth();
   const { data: balances } = useBalances(user?.user_id);
 
-  const groupIdParam = searchParams.get("groupId");
+  const groupIdParam = searchParams.get('groupId');
 
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [participants, setParticipants] = useState<Participant[]>([]);
+  const [participants, setParticipants] = useState<MemberWithUser[]>([]);
   const [participantsLoading, setParticipantsLoading] = useState(false);
 
   const [paidBy, setPaidBy] = useState<PaidByItem[]>([]);
   const [split, setSplit] = useState<ExpenseSplit>({
-    type: "equal",
+    type: 'equal',
     details: [],
   });
 
@@ -80,25 +76,25 @@ export function ExpenseForm() {
   const form = useForm<ExpenseFormValues>({
     resolver: zodResolver(expenseSchema),
     defaultValues: {
-      title: "",
+      title: '',
       amount: 0,
-      currency: "USD",
-      group_id: groupIdParam ?? "personal",
+      currency: 'USD',
+      group_id: groupIdParam ?? 'personal',
     },
   });
 
-  const watchAmount = form.watch("amount");
-  const watchCurrency = form.watch("currency");
-  const watchGroupId = form.watch("group_id");
+  const watchAmount = form.watch('amount');
+  const watchCurrency = form.watch('currency');
+  const watchGroupId = form.watch('group_id');
 
   // Fetch participants when group changes
   useEffect(() => {
     async function fetchParticipants() {
-      if (!watchGroupId || watchGroupId === "personal") {
+      if (!watchGroupId || watchGroupId === 'personal') {
         // Personal expense - just include current user
         if (user) {
           setParticipants([
-            { user_id: user.user_id!, name: user.name ?? "You" },
+            { user_id: user.user_id!, name: user.name ?? 'You' },
           ]);
           setPaidBy([{ user_id: user.user_id!, amount: watchAmount || 0 }]);
         }
@@ -110,28 +106,14 @@ export function ExpenseForm() {
         const membersResponse = await getGroupMembers({
           path: { id: watchGroupId },
         });
-
+        console.log(
+          'Group members response:',
+          JSON.stringify(membersResponse.data),
+        );
         if (membersResponse.data) {
           // Fetch user details for each member
-          const participantsWithNames = await Promise.all(
-            membersResponse.data.map(async (member: GroupMember) => {
-              try {
-                const userResponse = await getUser({
-                  path: { id: member.user_id! },
-                });
-                return {
-                  user_id: member.user_id!,
-                  name: userResponse.data?.name ?? member.user_id!,
-                };
-              } catch {
-                return {
-                  user_id: member.user_id!,
-                  name: member.user_id!,
-                };
-              }
-            })
-          );
-          setParticipants(participantsWithNames);
+
+          setParticipants(membersResponse.data);
 
           // Set default payer as current user
           if (user?.user_id) {
@@ -139,7 +121,7 @@ export function ExpenseForm() {
           }
         }
       } catch (err) {
-        console.error("Failed to fetch participants:", err);
+        console.error('Failed to fetch participants:', err);
       } finally {
         setParticipantsLoading(false);
       }
@@ -151,8 +133,9 @@ export function ExpenseForm() {
   // Update payer amount when total changes
   useEffect(() => {
     if (paidBy.length === 1) {
-      setPaidBy([{ ...paidBy[0], amount: watchAmount || 0 }]);
+      setPaidBy(prev => [{ ...prev[0], amount: watchAmount || 0 }]);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [watchAmount]);
 
   // Memoize the split change handler
@@ -167,17 +150,17 @@ export function ExpenseForm() {
 
   async function onSubmit(values: ExpenseFormValues) {
     if (participants.length === 0) {
-      setError("Please wait for participants to load");
+      setError('Please wait for participants to load');
       return;
     }
 
-    if (paidBy.length === 0 || paidBy.every((p) => p.amount === 0)) {
-      setError("Please specify who paid for this expense");
+    if (paidBy.length === 0 || paidBy.every(p => p.amount === 0)) {
+      setError('Please specify who paid for this expense');
       return;
     }
 
     if (split.details.length === 0) {
-      setError("Please specify how to split the expense");
+      setError('Please specify how to split the expense');
       return;
     }
 
@@ -190,26 +173,27 @@ export function ExpenseForm() {
           title: values.title,
           amount: values.amount,
           currency: values.currency,
-          group_id: values.group_id === "personal" ? undefined : values.group_id,
+          group_id:
+            values.group_id === 'personal' ? undefined : values.group_id,
           paid_by: paidBy,
           split: split,
         },
       });
 
       if (response.data?.expense_id) {
-        if (values.group_id && values.group_id !== "personal") {
+        if (values.group_id && values.group_id !== 'personal') {
           router.push(`/groups/${values.group_id}`);
         } else {
-          router.push("/expenses");
+          router.push('/expenses');
         }
       } else if (response.error) {
         setError(
           (response.error as { error?: string })?.error ||
-            "Failed to create expense"
+            'Failed to create expense',
         );
       }
     } catch {
-      setError("An unexpected error occurred. Please try again.");
+      setError('An unexpected error occurred. Please try again.');
     } finally {
       setIsLoading(false);
     }
@@ -257,8 +241,10 @@ export function ExpenseForm() {
                           min="0"
                           step="0.01"
                           placeholder="0.00"
+                          className="[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                           {...field}
-                          onChange={(e) =>
+                          value={field.value || ''}
+                          onChange={e =>
                             field.onChange(e.target.valueAsNumber || 0)
                           }
                         />
@@ -284,7 +270,7 @@ export function ExpenseForm() {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          {currencies.map((c) => (
+                          {currencies.map(c => (
                             <SelectItem key={c.value} value={c.value}>
                               {c.label}
                             </SelectItem>
@@ -313,8 +299,10 @@ export function ExpenseForm() {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="personal">Personal expense</SelectItem>
-                        {availableGroups.map((group) => (
+                        <SelectItem value="personal">
+                          Personal expense
+                        </SelectItem>
+                        {availableGroups.map(group => (
                           <SelectItem
                             key={group.group_id}
                             value={group.group_id!}

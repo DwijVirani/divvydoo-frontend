@@ -1,13 +1,13 @@
-"use client";
+'use client';
 
-import { use, useState } from "react";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
-import { ArrowLeft, LogOut, Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
+import { ArrowLeft, Loader2, LogOut } from 'lucide-react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { use, useState } from 'react';
+
+import { EmptyState } from '@/components/shared/empty-state';
+import { PageLoader } from '@/components/shared/loading-spinner';
+import { Alert, AlertDescription } from '@/components/ui/alert';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -18,13 +18,20 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { PageLoader } from "@/components/shared/loading-spinner";
-import { EmptyState } from "@/components/shared/empty-state";
-import { useGroup } from "@/hooks/use-groups";
-import { useAuth } from "@/hooks";
-import { leaveGroup } from "@/lib/api-client";
+} from '@/components/ui/alert-dialog';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
+import { useAuth } from '@/hooks';
+import { useGroup } from '@/hooks/use-groups';
+import { leaveGroup } from '@/lib/api-client';
 
 interface GroupSettingsPageProps {
   params: Promise<{ groupId: string }>;
@@ -59,10 +66,8 @@ export default function GroupSettingsPage({ params }: GroupSettingsPageProps) {
     );
   }
 
-  const currentMember = group.members?.find(
-    (m) => m.user_id === user?.user_id
-  );
-  const isAdmin = currentMember?.role === "admin";
+  const currentMember = group.members?.find(m => m.user_id === user?.user_id);
+  const isAdmin = currentMember?.role === 'admin';
   const memberCount = group.members?.length ?? 0;
 
   async function handleLeaveGroup() {
@@ -75,14 +80,15 @@ export default function GroupSettingsPage({ params }: GroupSettingsPageProps) {
       });
 
       if (response.data) {
-        router.push("/groups");
+        router.push('/groups');
       } else if (response.error) {
         setError(
-          (response.error as { error?: string })?.error || "Failed to leave group"
+          (response.error as { error?: string })?.error ||
+            'Failed to leave group',
         );
       }
     } catch {
-      setError("An unexpected error occurred. Please try again.");
+      setError('An unexpected error occurred. Please try again.');
     } finally {
       setIsLeaving(false);
     }
@@ -122,7 +128,7 @@ export default function GroupSettingsPage({ params }: GroupSettingsPageProps) {
           <Separator />
           <div className="flex justify-between">
             <span className="text-sm text-muted-foreground">Currency</span>
-            <Badge variant="secondary">{group.currency || "USD"}</Badge>
+            <Badge variant="secondary">{group.currency || 'USD'}</Badge>
           </div>
           <Separator />
           <div className="flex justify-between">
@@ -132,8 +138,8 @@ export default function GroupSettingsPage({ params }: GroupSettingsPageProps) {
           <Separator />
           <div className="flex justify-between">
             <span className="text-sm text-muted-foreground">Your Role</span>
-            <Badge variant={isAdmin ? "default" : "secondary"}>
-              {isAdmin ? "Admin" : "Member"}
+            <Badge variant={isAdmin ? 'default' : 'secondary'}>
+              {isAdmin ? 'Admin' : 'Member'}
             </Badge>
           </div>
           <Separator />
@@ -142,7 +148,7 @@ export default function GroupSettingsPage({ params }: GroupSettingsPageProps) {
             <span className="text-sm font-medium">
               {group.created_at
                 ? new Date(group.created_at).toLocaleDateString()
-                : "Unknown"}
+                : 'Unknown'}
             </span>
           </div>
         </CardContent>
@@ -152,9 +158,7 @@ export default function GroupSettingsPage({ params }: GroupSettingsPageProps) {
       <Card className="border-destructive">
         <CardHeader>
           <CardTitle className="text-destructive">Danger Zone</CardTitle>
-          <CardDescription>
-            Irreversible actions for this group
-          </CardDescription>
+          <CardDescription>Irreversible actions for this group</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex items-center justify-between">
@@ -162,7 +166,7 @@ export default function GroupSettingsPage({ params }: GroupSettingsPageProps) {
               <p className="text-sm font-medium">Leave Group</p>
               <p className="text-sm text-muted-foreground">
                 {isAdmin && memberCount > 1
-                  ? "Transfer admin role before leaving"
+                  ? 'Transfer admin role before leaving'
                   : "You will lose access to this group's expenses"}
               </p>
             </div>

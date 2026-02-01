@@ -1,12 +1,13 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { CurrencyDisplay } from "@/components/shared/currency-display";
-import { EmptyState } from "@/components/shared/empty-state";
-import { ArrowRight, Receipt, Calendar } from "lucide-react";
-import type { Expense } from "@/api/types.gen";
+import { ArrowRight, Calendar, Receipt } from 'lucide-react';
+import Link from 'next/link';
+
+import type { Expense } from '@/api/types.gen';
+import { CurrencyDisplay } from '@/components/shared/currency-display';
+import { EmptyState } from '@/components/shared/empty-state';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 interface RecentActivityProps {
   expenses: Expense[];
@@ -49,10 +50,10 @@ export function RecentActivity({ expenses }: RecentActivityProps) {
       <CardContent>
         {expenses && expenses.length > 0 && (
           <div className="space-y-4">
-          {expenses?.slice(0, 5).map((expense) => (
-            <ExpenseItem key={expense.expense_id} expense={expense} />
-          ))}
-        </div>
+            {expenses?.slice(0, 5).map(expense => (
+              <ExpenseItem key={expense.expense_id} expense={expense} />
+            ))}
+          </div>
         )}
       </CardContent>
     </Card>
@@ -61,11 +62,11 @@ export function RecentActivity({ expenses }: RecentActivityProps) {
 
 function ExpenseItem({ expense }: { expense: Expense }) {
   const formattedDate = expense.created_at
-    ? new Date(expense.created_at).toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
+    ? new Date(expense.created_at).toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
       })
-    : "";
+    : '';
 
   return (
     <Link

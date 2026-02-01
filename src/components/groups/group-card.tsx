@@ -1,10 +1,11 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Users, ArrowRight } from "lucide-react";
-import type { Group } from "@/api/types.gen";
+import { ArrowRight, Users } from 'lucide-react';
+import Link from 'next/link';
+
+import type { Group } from '@/api/types.gen';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 interface GroupCardProps {
   group: Group;
@@ -12,7 +13,11 @@ interface GroupCardProps {
   currency?: string;
 }
 
-export function GroupCard({ group, balance, currency = "USD" }: GroupCardProps) {
+export function GroupCard({
+  group,
+  balance,
+  currency = 'USD',
+}: GroupCardProps) {
   const memberCount = group.members?.length ?? 0;
   const hasBalance = balance !== undefined && balance !== 0;
   const isPositive = balance && balance > 0;
@@ -29,7 +34,7 @@ export function GroupCard({ group, balance, currency = "USD" }: GroupCardProps) 
               <div>
                 <CardTitle className="text-base">{group.name}</CardTitle>
                 <p className="text-sm text-muted-foreground">
-                  {memberCount} {memberCount === 1 ? "member" : "members"}
+                  {memberCount} {memberCount === 1 ? 'member' : 'members'}
                 </p>
               </div>
             </div>
@@ -38,18 +43,18 @@ export function GroupCard({ group, balance, currency = "USD" }: GroupCardProps) 
         </CardHeader>
         <CardContent>
           <div className="flex items-center justify-between">
-            <Badge variant="secondary">{group.currency || "USD"}</Badge>
+            <Badge variant="secondary">{group.currency || 'USD'}</Badge>
             {hasBalance && (
               <span
                 className={
                   isPositive
-                    ? "text-green-600 dark:text-green-400 text-sm font-medium"
-                    : "text-red-600 dark:text-red-400 text-sm font-medium"
+                    ? 'text-green-600 dark:text-green-400 text-sm font-medium'
+                    : 'text-red-600 dark:text-red-400 text-sm font-medium'
                 }
               >
-                {isPositive ? "+" : "-"}
-                {new Intl.NumberFormat("en-US", {
-                  style: "currency",
+                {isPositive ? '+' : '-'}
+                {new Intl.NumberFormat('en-US', {
+                  style: 'currency',
                   currency: currency,
                 }).format(Math.abs(balance))}
               </span>

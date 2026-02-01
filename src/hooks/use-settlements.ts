@@ -1,8 +1,9 @@
-"use client";
+'use client';
 
-import { useState, useEffect, useCallback } from "react";
-import { getPendingSettlements, getSettlement } from "@/lib/api-client";
-import type { Settlement } from "@/api/types.gen";
+import { useCallback, useEffect, useState } from 'react';
+
+import type { Settlement } from '@/api/types.gen';
+import { getPendingSettlements, getSettlement } from '@/lib/api-client';
 
 export function usePendingSettlements() {
   const [data, setData] = useState<Settlement[]>([]);
@@ -21,11 +22,11 @@ export function usePendingSettlements() {
       } else if (response.error) {
         setError(
           (response.error as { error?: string })?.error ||
-            "Failed to fetch settlements"
+            'Failed to fetch settlements',
         );
       }
     } catch {
-      setError("Failed to fetch settlements");
+      setError('Failed to fetch settlements');
     } finally {
       setIsLoading(false);
     }
@@ -62,11 +63,11 @@ export function useSettlement(settlementId: string | undefined) {
       } else if (response.error) {
         setError(
           (response.error as { error?: string })?.error ||
-            "Failed to fetch settlement"
+            'Failed to fetch settlement',
         );
       }
     } catch {
-      setError("Failed to fetch settlement");
+      setError('Failed to fetch settlement');
     } finally {
       setIsLoading(false);
     }

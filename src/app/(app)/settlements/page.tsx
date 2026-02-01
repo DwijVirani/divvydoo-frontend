@@ -1,13 +1,14 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { Plus, ArrowLeftRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
-import { SettlementCard } from "@/components/settlements/settlement-card";
-import { EmptyState } from "@/components/shared/empty-state";
-import { usePendingSettlements } from "@/hooks/use-settlements";
+import { ArrowLeftRight, Plus } from 'lucide-react';
+import Link from 'next/link';
+
+import { SettlementCard } from '@/components/settlements/settlement-card';
+import { EmptyState } from '@/components/shared/empty-state';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
+import { usePendingSettlements } from '@/hooks/use-settlements';
 
 export default function SettlementsPage() {
   const { data: settlements, isLoading, refetch } = usePendingSettlements();
@@ -33,7 +34,7 @@ export default function SettlementsPage() {
       {/* Settlements list */}
       {isLoading ? (
         <div className="space-y-4">
-          {[1, 2, 3].map((i) => (
+          {[1, 2, 3].map(i => (
             <Card key={i}>
               <CardHeader className="pb-2">
                 <div className="flex items-center gap-3">
@@ -75,7 +76,7 @@ export default function SettlementsPage() {
         />
       ) : (
         <div className="space-y-4">
-          {settlements.map((settlement) => (
+          {settlements.map(settlement => (
             <SettlementCard
               key={settlement.settlement_id}
               settlement={settlement}

@@ -1,13 +1,14 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { CurrencyDisplay } from "@/components/shared/currency-display";
-import { EmptyState } from "@/components/shared/empty-state";
-import { ArrowRight, Users } from "lucide-react";
-import type { GroupBalance } from "@/api/types.gen";
-import { cn } from "@/lib/utils";
+import { ArrowRight, Users } from 'lucide-react';
+import Link from 'next/link';
+
+import type { GroupBalance } from '@/api/types.gen';
+import { CurrencyDisplay } from '@/components/shared/currency-display';
+import { EmptyState } from '@/components/shared/empty-state';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { cn } from '@/lib/utils';
 
 interface GroupBalanceListProps {
   groupBalances: GroupBalance[];
@@ -16,7 +17,7 @@ interface GroupBalanceListProps {
 
 export function GroupBalanceList({
   groupBalances,
-  currency = "USD",
+  currency = 'USD',
 }: GroupBalanceListProps) {
   if (groupBalances.length === 0) {
     return (
@@ -53,7 +54,7 @@ export function GroupBalanceList({
       </CardHeader>
       <CardContent>
         <div className="space-y-2">
-          {groupBalances.map((group) => (
+          {groupBalances.map(group => (
             <GroupBalanceItem
               key={group.group_id}
               group={group}
@@ -87,19 +88,19 @@ function GroupBalanceItem({
           <Users className="h-4 w-4 text-primary" />
         </div>
         <span className="text-sm font-medium">
-          {group.group_name || "Unknown Group"}
+          {group.group_name || 'Unknown Group'}
         </span>
       </div>
       <span
         className={cn(
-          "text-sm font-semibold",
-          isPositive && "text-green-600 dark:text-green-400",
-          isNegative && "text-red-600 dark:text-red-400",
-          !isPositive && !isNegative && "text-muted-foreground"
+          'text-sm font-semibold',
+          isPositive && 'text-green-600 dark:text-green-400',
+          isNegative && 'text-red-600 dark:text-red-400',
+          !isPositive && !isNegative && 'text-muted-foreground',
         )}
       >
         {balance === 0 ? (
-          "Settled"
+          'Settled'
         ) : (
           <CurrencyDisplay
             amount={balance}

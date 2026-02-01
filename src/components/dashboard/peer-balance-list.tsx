@@ -1,14 +1,15 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { CurrencyDisplay } from "@/components/shared/currency-display";
-import { UserAvatar } from "@/components/shared/user-avatar";
-import { EmptyState } from "@/components/shared/empty-state";
-import { ArrowRight, Users } from "lucide-react";
-import type { PeerBalance } from "@/api/types.gen";
-import { cn } from "@/lib/utils";
+import { ArrowRight, Users } from 'lucide-react';
+import Link from 'next/link';
+
+import type { PeerBalance } from '@/api/types.gen';
+import { CurrencyDisplay } from '@/components/shared/currency-display';
+import { EmptyState } from '@/components/shared/empty-state';
+import { UserAvatar } from '@/components/shared/user-avatar';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { cn } from '@/lib/utils';
 
 interface PeerBalanceListProps {
   peerBalances: PeerBalance[];
@@ -17,7 +18,7 @@ interface PeerBalanceListProps {
 
 export function PeerBalanceList({
   peerBalances,
-  currency = "USD",
+  currency = 'USD',
 }: PeerBalanceListProps) {
   if (peerBalances.length === 0) {
     return (
@@ -37,8 +38,8 @@ export function PeerBalanceList({
   }
 
   // Separate into who owes you and who you owe
-  const youAreOwed = peerBalances.filter((p) => (p.balance ?? 0) > 0);
-  const youOwe = peerBalances.filter((p) => (p.balance ?? 0) < 0);
+  const youAreOwed = peerBalances.filter(p => (p.balance ?? 0) > 0);
+  const youOwe = peerBalances.filter(p => (p.balance ?? 0) < 0);
 
   return (
     <Card>
@@ -58,7 +59,7 @@ export function PeerBalanceList({
               Owed to you
             </p>
             <div className="space-y-2">
-              {youAreOwed.map((peer) => (
+              {youAreOwed.map(peer => (
                 <PeerBalanceItem
                   key={peer.peer_id}
                   peer={peer}
@@ -75,7 +76,7 @@ export function PeerBalanceList({
               You owe
             </p>
             <div className="space-y-2">
-              {youOwe.map((peer) => (
+              {youOwe.map(peer => (
                 <PeerBalanceItem
                   key={peer.peer_id}
                   peer={peer}
@@ -103,14 +104,16 @@ function PeerBalanceItem({
     <div className="flex items-center justify-between py-2">
       <div className="flex items-center gap-3">
         <UserAvatar name={peer.peer_name} size="sm" />
-        <span className="text-sm font-medium">{peer.peer_name || "Unknown"}</span>
+        <span className="text-sm font-medium">
+          {peer.peer_name || 'Unknown'}
+        </span>
       </div>
       <span
         className={cn(
-          "text-sm font-semibold",
+          'text-sm font-semibold',
           isPositive
-            ? "text-green-600 dark:text-green-400"
-            : "text-red-600 dark:text-red-400"
+            ? 'text-green-600 dark:text-green-400'
+            : 'text-red-600 dark:text-red-400',
         )}
       >
         <CurrencyDisplay

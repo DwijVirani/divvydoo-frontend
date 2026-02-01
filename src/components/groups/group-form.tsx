@@ -1,46 +1,46 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { Loader2 } from "lucide-react";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Loader2 } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
   FormMessage,
-  FormDescription,
-} from "@/components/ui/form";
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { createGroup } from "@/lib/api-client";
+} from '@/components/ui/select';
+import { createGroup } from '@/lib/api-client';
 
 const currencies = [
-  { value: "USD", label: "US Dollar (USD)" },
-  { value: "EUR", label: "Euro (EUR)" },
-  { value: "GBP", label: "British Pound (GBP)" },
-  { value: "INR", label: "Indian Rupee (INR)" },
-  { value: "CAD", label: "Canadian Dollar (CAD)" },
-  { value: "AUD", label: "Australian Dollar (AUD)" },
+  { value: 'USD', label: 'US Dollar (USD)' },
+  { value: 'EUR', label: 'Euro (EUR)' },
+  { value: 'GBP', label: 'British Pound (GBP)' },
+  { value: 'INR', label: 'Indian Rupee (INR)' },
+  { value: 'CAD', label: 'Canadian Dollar (CAD)' },
+  { value: 'AUD', label: 'Australian Dollar (AUD)' },
 ];
 
 const groupSchema = z.object({
-  name: z.string().min(1, "Group name is required").max(100),
-  currency: z.string().min(1, "Currency is required"),
+  name: z.string().min(1, 'Group name is required').max(100),
+  currency: z.string().min(1, 'Currency is required'),
 });
 
 type GroupFormValues = z.infer<typeof groupSchema>;
@@ -53,8 +53,8 @@ export function GroupForm() {
   const form = useForm<GroupFormValues>({
     resolver: zodResolver(groupSchema),
     defaultValues: {
-      name: "",
-      currency: "USD",
+      name: '',
+      currency: 'USD',
     },
   });
 
@@ -74,11 +74,12 @@ export function GroupForm() {
         router.push(`/groups/${response.data.group_id}`);
       } else if (response.error) {
         setError(
-          (response.error as { error?: string })?.error || "Failed to create group"
+          (response.error as { error?: string })?.error ||
+            'Failed to create group',
         );
       }
     } catch {
-      setError("An unexpected error occurred. Please try again.");
+      setError('An unexpected error occurred. Please try again.');
     } finally {
       setIsLoading(false);
     }
@@ -131,7 +132,7 @@ export function GroupForm() {
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {currencies.map((currency) => (
+                      {currencies.map(currency => (
                         <SelectItem key={currency.value} value={currency.value}>
                           {currency.label}
                         </SelectItem>

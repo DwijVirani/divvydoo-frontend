@@ -1,18 +1,19 @@
-"use client";
+'use client';
 
-import { use } from "react";
-import Link from "next/link";
-import { ArrowLeft, Receipt, Users, Calendar } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { CurrencyDisplay } from "@/components/shared/currency-display";
-import { UserAvatar } from "@/components/shared/user-avatar";
-import { EmptyState } from "@/components/shared/empty-state";
-import { PageLoader } from "@/components/shared/loading-spinner";
-import { useExpense } from "@/hooks/use-expenses";
-import { useGroup } from "@/hooks/use-groups";
-import { useAuth } from "@/hooks";
+import { ArrowLeft, Calendar, Receipt, Users } from 'lucide-react';
+import Link from 'next/link';
+import { use } from 'react';
+
+import { CurrencyDisplay } from '@/components/shared/currency-display';
+import { EmptyState } from '@/components/shared/empty-state';
+import { PageLoader } from '@/components/shared/loading-spinner';
+import { UserAvatar } from '@/components/shared/user-avatar';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useAuth } from '@/hooks';
+import { useExpense } from '@/hooks/use-expenses';
+import { useGroup } from '@/hooks/use-groups';
 
 interface ExpenseDetailPageProps {
   params: Promise<{ expenseId: string }>;
@@ -46,36 +47,41 @@ export default function ExpenseDetailPage({ params }: ExpenseDetailPageProps) {
   }
 
   const splitTypeLabels: Record<string, string> = {
-    equal: "Split equally",
-    exact: "Exact amounts",
-    percentage: "By percentage",
-    shares: "By shares",
+    equal: 'Split equally',
+    exact: 'Exact amounts',
+    percentage: 'By percentage',
+    shares: 'By shares',
   };
 
   const formattedDate = expense.created_at
-    ? new Date(expense.created_at).toLocaleDateString("en-US", {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric",
+    ? new Date(expense.created_at).toLocaleDateString('en-US', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
       })
-    : "";
+    : '';
 
   // Calculate what current user owes/is owed
   const currentUserSplit = expense.split?.details?.find(
-    (d) => d.user_id === user?.user_id
+    d => d.user_id === user?.user_id,
   );
   const currentUserPaid = expense.paid_by?.find(
-    (p) => p.user_id === user?.user_id
+    p => p.user_id === user?.user_id,
   );
-  const userOwes = (currentUserSplit?.value ?? 0) - (currentUserPaid?.amount ?? 0);
+  const userOwes =
+    (currentUserSplit?.value ?? 0) - (currentUserPaid?.amount ?? 0);
 
   return (
     <div className="space-y-6">
       {/* Header */}
       <div>
         <Button variant="ghost" className="-ml-4 mb-2" asChild>
-          <Link href={expense.group_id ? `/groups/${expense.group_id}` : "/expenses"}>
+          <Link
+            href={
+              expense.group_id ? `/groups/${expense.group_id}` : '/expenses'
+            }
+          >
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back
           </Link>
@@ -110,11 +116,11 @@ export default function ExpenseDetailPage({ params }: ExpenseDetailPageProps) {
               <p
                 className={
                   userOwes > 0
-                    ? "text-sm text-red-600 dark:text-red-400"
-                    : "text-sm text-green-600 dark:text-green-400"
+                    ? 'text-sm text-red-600 dark:text-red-400'
+                    : 'text-sm text-green-600 dark:text-green-400'
                 }
               >
-                {userOwes > 0 ? "You owe " : "You get back "}
+                {userOwes > 0 ? 'You owe ' : 'You get back '}
                 <CurrencyDisplay
                   amount={Math.abs(userOwes)}
                   currency={expense.currency}
@@ -133,7 +139,7 @@ export default function ExpenseDetailPage({ params }: ExpenseDetailPageProps) {
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
-              {expense.paid_by?.map((payer) => (
+              {expense.paid_by?.map(payer => (
                 <div
                   key={payer.user_id}
                   className="flex items-center justify-between"
@@ -141,9 +147,7 @@ export default function ExpenseDetailPage({ params }: ExpenseDetailPageProps) {
                   <div className="flex items-center gap-3">
                     <UserAvatar name={payer.user_id} size="sm" />
                     <span className="text-sm">
-                      {payer.user_id === user?.user_id
-                        ? "You"
-                        : payer.user_id}
+                      {payer.user_id === user?.user_id ? 'You' : payer.user_id}
                     </span>
                   </div>
                   <span className="text-sm font-medium">
@@ -163,17 +167,17 @@ export default function ExpenseDetailPage({ params }: ExpenseDetailPageProps) {
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle className="text-base">Split Details</CardTitle>
             <Badge variant="secondary">
-              {splitTypeLabels[expense.split?.type ?? "equal"]}
+              {splitTypeLabels[expense.split?.type ?? 'equal']}
             </Badge>
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
-              {expense.split?.details?.map((detail) => {
+              {expense.split?.details?.map(detail => {
                 let displayValue: React.ReactNode;
                 const amount = expense.amount ?? 0;
 
                 switch (expense.split?.type) {
-                  case "percentage":
+                  case 'percentage':
                     displayValue = (
                       <>
                         {detail.value}% (
@@ -185,11 +189,11 @@ export default function ExpenseDetailPage({ params }: ExpenseDetailPageProps) {
                       </>
                     );
                     break;
-                  case "shares":
+                  case 'shares':
                     const totalShares =
                       expense.split?.details?.reduce(
                         (sum, d) => sum + d.value,
-                        0
+                        0,
                       ) ?? 1;
                     displayValue = (
                       <>
@@ -220,7 +224,7 @@ export default function ExpenseDetailPage({ params }: ExpenseDetailPageProps) {
                       <UserAvatar name={detail.user_id} size="sm" />
                       <span className="text-sm">
                         {detail.user_id === user?.user_id
-                          ? "You"
+                          ? 'You'
                           : detail.user_id}
                       </span>
                     </div>

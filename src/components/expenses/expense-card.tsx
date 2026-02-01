@@ -1,11 +1,12 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { CurrencyDisplay } from "@/components/shared/currency-display";
-import { Receipt, Calendar, Users } from "lucide-react";
-import type { Expense } from "@/api/types.gen";
+import { Calendar, Receipt, Users } from 'lucide-react';
+import Link from 'next/link';
+
+import type { Expense } from '@/api/types.gen';
+import { CurrencyDisplay } from '@/components/shared/currency-display';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 
 interface ExpenseCardProps {
   expense: Expense;
@@ -14,18 +15,18 @@ interface ExpenseCardProps {
 
 export function ExpenseCard({ expense, showGroup = false }: ExpenseCardProps) {
   const formattedDate = expense.created_at
-    ? new Date(expense.created_at).toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
+    ? new Date(expense.created_at).toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
       })
-    : "";
+    : '';
 
   const splitTypeLabels: Record<string, string> = {
-    equal: "Split equally",
-    exact: "Exact amounts",
-    percentage: "By percentage",
-    shares: "By shares",
+    equal: 'Split equally',
+    exact: 'Exact amounts',
+    percentage: 'By percentage',
+    shares: 'By shares',
   };
 
   return (
@@ -59,7 +60,7 @@ export function ExpenseCard({ expense, showGroup = false }: ExpenseCardProps) {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Badge variant="secondary">
-                {splitTypeLabels[expense.split?.type ?? "equal"]}
+                {splitTypeLabels[expense.split?.type ?? 'equal']}
               </Badge>
               {showGroup && expense.group_id && (
                 <Badge variant="outline">

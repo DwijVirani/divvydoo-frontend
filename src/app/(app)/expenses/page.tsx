@@ -1,14 +1,15 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { Plus, Receipt } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
-import { ExpenseCard } from "@/components/expenses/expense-card";
-import { EmptyState } from "@/components/shared/empty-state";
-import { useAuth } from "@/hooks";
-import { useUserExpenses } from "@/hooks/use-expenses";
+import { Plus, Receipt } from 'lucide-react';
+import Link from 'next/link';
+
+import { ExpenseCard } from '@/components/expenses/expense-card';
+import { EmptyState } from '@/components/shared/empty-state';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useAuth } from '@/hooks';
+import { useUserExpenses } from '@/hooks/use-expenses';
 
 export default function ExpensesPage() {
   const { user } = useAuth();
@@ -20,9 +21,7 @@ export default function ExpensesPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold">Expenses</h1>
-          <p className="text-muted-foreground">
-            View and manage your expenses
-          </p>
+          <p className="text-muted-foreground">View and manage your expenses</p>
         </div>
         <Button asChild>
           <Link href="/expenses/new">
@@ -35,7 +34,7 @@ export default function ExpensesPage() {
       {/* Expenses list */}
       {isLoading ? (
         <div className="space-y-4">
-          {[1, 2, 3].map((i) => (
+          {[1, 2, 3].map(i => (
             <Card key={i}>
               <CardHeader className="pb-2">
                 <div className="flex items-center gap-3">
@@ -72,7 +71,7 @@ export default function ExpensesPage() {
         />
       ) : (
         <div className="space-y-4">
-          {expenses.map((expense) => (
+          {expenses.map(expense => (
             <ExpenseCard
               key={expense.expense_id}
               expense={expense}

@@ -2,20 +2,93 @@
 
 import type { Client, Options as Options2, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AddGroupMemberData, AddGroupMemberErrors, AddGroupMemberResponses, CancelSettlementData, CancelSettlementErrors, CancelSettlementResponses, CompleteSettlementData, CompleteSettlementErrors, CompleteSettlementResponses, CreateExpenseData, CreateExpenseErrors, CreateExpenseResponses, CreateGroupData, CreateGroupErrors, CreateGroupResponses, CreateSettlementData, CreateSettlementErrors, CreateSettlementResponses, CreateUserData, CreateUserErrors, CreateUserResponses, GetExpenseData, GetExpenseErrors, GetExpenseResponses, GetGroupBalancesData, GetGroupBalancesErrors, GetGroupBalancesResponses, GetGroupData, GetGroupErrors, GetGroupExpensesData, GetGroupExpensesErrors, GetGroupExpensesResponses, GetGroupMembersData, GetGroupMembersErrors, GetGroupMembersResponses, GetGroupResponses, GetPendingSettlementsData, GetPendingSettlementsErrors, GetPendingSettlementsResponses, GetSettlementData, GetSettlementErrors, GetSettlementResponses, GetUserBalancesData, GetUserBalancesErrors, GetUserBalancesResponses, GetUserData, GetUserErrors, GetUserExpensesData, GetUserExpensesErrors, GetUserExpensesResponses, GetUserResponses, LeaveGroupData, LeaveGroupErrors, LeaveGroupResponses, LoginData, LoginErrors, LoginResponses, LookupUserData, LookupUserErrors, LookupUserResponses, RemoveGroupMemberData, RemoveGroupMemberErrors, RemoveGroupMemberResponses, UpdateUserData, UpdateUserErrors, UpdateUserResponses } from './types.gen';
+import type {
+  AddGroupMemberData,
+  AddGroupMemberErrors,
+  AddGroupMemberResponses,
+  CancelSettlementData,
+  CancelSettlementErrors,
+  CancelSettlementResponses,
+  CompleteSettlementData,
+  CompleteSettlementErrors,
+  CompleteSettlementResponses,
+  CreateExpenseData,
+  CreateExpenseErrors,
+  CreateExpenseResponses,
+  CreateGroupData,
+  CreateGroupErrors,
+  CreateGroupResponses,
+  CreateSettlementData,
+  CreateSettlementErrors,
+  CreateSettlementResponses,
+  CreateUserData,
+  CreateUserErrors,
+  CreateUserResponses,
+  GetExpenseData,
+  GetExpenseErrors,
+  GetExpenseResponses,
+  GetGroupBalancesData,
+  GetGroupBalancesErrors,
+  GetGroupBalancesResponses,
+  GetGroupData,
+  GetGroupErrors,
+  GetGroupExpensesData,
+  GetGroupExpensesErrors,
+  GetGroupExpensesResponses,
+  GetGroupMembersData,
+  GetGroupMembersErrors,
+  GetGroupMembersResponses,
+  GetGroupResponses,
+  GetPendingSettlementsData,
+  GetPendingSettlementsErrors,
+  GetPendingSettlementsResponses,
+  GetSettlementData,
+  GetSettlementErrors,
+  GetSettlementResponses,
+  GetUserBalancesData,
+  GetUserBalancesErrors,
+  GetUserBalancesResponses,
+  GetUserData,
+  GetUserErrors,
+  GetUserExpensesData,
+  GetUserExpensesErrors,
+  GetUserExpensesResponses,
+  GetUserGroupsData,
+  GetUserGroupsErrors,
+  GetUserGroupsResponses,
+  GetUserResponses,
+  LeaveGroupData,
+  LeaveGroupErrors,
+  LeaveGroupResponses,
+  LoginData,
+  LoginErrors,
+  LoginResponses,
+  LookupUserData,
+  LookupUserErrors,
+  LookupUserResponses,
+  RemoveGroupMemberData,
+  RemoveGroupMemberErrors,
+  RemoveGroupMemberResponses,
+  UpdateUserData,
+  UpdateUserErrors,
+  UpdateUserResponses,
+} from './types.gen';
 
-export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean> = Options2<TData, ThrowOnError> & {
-    /**
-     * You can provide a client instance returned by `createClient()` instead of
-     * individual options. This might be also useful if you want to implement a
-     * custom client.
-     */
-    client?: Client;
-    /**
-     * You can pass arbitrary values through the `meta` object. This can be
-     * used to access values that aren't defined as part of the SDK function.
-     */
-    meta?: Record<string, unknown>;
+export type Options<
+  TData extends TDataShape = TDataShape,
+  ThrowOnError extends boolean = boolean,
+> = Options2<TData, ThrowOnError> & {
+  /**
+   * You can provide a client instance returned by `createClient()` instead of
+   * individual options. This might be also useful if you want to implement a
+   * custom client.
+   */
+  client?: Client;
+  /**
+   * You can pass arbitrary values through the `meta` object. This can be
+   * used to access values that aren't defined as part of the SDK function.
+   */
+  meta?: Record<string, unknown>;
 };
 
 /**
@@ -23,16 +96,22 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
  *
  * Authenticate user with email and password to get a JWT token
  */
-export const login = <ThrowOnError extends boolean = false>(options: Options<LoginData, ThrowOnError>) => {
-    return (options.client ?? client).post<LoginResponses, LoginErrors, ThrowOnError>({
-        responseType: 'json',
-        url: '/login',
-        ...options,
-        headers: {
-            'Content-Type': 'application/json',
-            ...options.headers
-        }
-    });
+export const login = <ThrowOnError extends boolean = false>(
+  options: Options<LoginData, ThrowOnError>,
+) => {
+  return (options.client ?? client).post<
+    LoginResponses,
+    LoginErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    url: '/login',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
 };
 
 /**
@@ -40,16 +119,22 @@ export const login = <ThrowOnError extends boolean = false>(options: Options<Log
  *
  * Register a new user account
  */
-export const createUser = <ThrowOnError extends boolean = false>(options: Options<CreateUserData, ThrowOnError>) => {
-    return (options.client ?? client).post<CreateUserResponses, CreateUserErrors, ThrowOnError>({
-        responseType: 'json',
-        url: '/users',
-        ...options,
-        headers: {
-            'Content-Type': 'application/json',
-            ...options.headers
-        }
-    });
+export const createUser = <ThrowOnError extends boolean = false>(
+  options: Options<CreateUserData, ThrowOnError>,
+) => {
+  return (options.client ?? client).post<
+    CreateUserResponses,
+    CreateUserErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    url: '/users',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
 };
 
 /**
@@ -57,18 +142,24 @@ export const createUser = <ThrowOnError extends boolean = false>(options: Option
  *
  * Search for a user by their email address or phone number. Returns limited user info for privacy.
  */
-export const lookupUser = <ThrowOnError extends boolean = false>(options: Options<LookupUserData, ThrowOnError>) => {
-    return (options.client ?? client).get<LookupUserResponses, LookupUserErrors, ThrowOnError>({
-        responseType: 'json',
-        security: [
-            {
-                scheme: 'bearer',
-                type: 'http'
-            }
-        ],
-        url: '/user-lookup',
-        ...options
-    });
+export const lookupUser = <ThrowOnError extends boolean = false>(
+  options: Options<LookupUserData, ThrowOnError>,
+) => {
+  return (options.client ?? client).get<
+    LookupUserResponses,
+    LookupUserErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [
+      {
+        scheme: 'bearer',
+        type: 'http',
+      },
+    ],
+    url: '/user-lookup',
+    ...options,
+  });
 };
 
 /**
@@ -76,18 +167,24 @@ export const lookupUser = <ThrowOnError extends boolean = false>(options: Option
  *
  * Get user profile by user ID. Users can only access their own profile.
  */
-export const getUser = <ThrowOnError extends boolean = false>(options: Options<GetUserData, ThrowOnError>) => {
-    return (options.client ?? client).get<GetUserResponses, GetUserErrors, ThrowOnError>({
-        responseType: 'json',
-        security: [
-            {
-                scheme: 'bearer',
-                type: 'http'
-            }
-        ],
-        url: '/users/{id}',
-        ...options
-    });
+export const getUser = <ThrowOnError extends boolean = false>(
+  options: Options<GetUserData, ThrowOnError>,
+) => {
+  return (options.client ?? client).get<
+    GetUserResponses,
+    GetUserErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [
+      {
+        scheme: 'bearer',
+        type: 'http',
+      },
+    ],
+    url: '/users/{id}',
+    ...options,
+  });
 };
 
 /**
@@ -95,22 +192,28 @@ export const getUser = <ThrowOnError extends boolean = false>(options: Options<G
  *
  * Update user profile. Users can only update their own profile.
  */
-export const updateUser = <ThrowOnError extends boolean = false>(options: Options<UpdateUserData, ThrowOnError>) => {
-    return (options.client ?? client).put<UpdateUserResponses, UpdateUserErrors, ThrowOnError>({
-        responseType: 'json',
-        security: [
-            {
-                scheme: 'bearer',
-                type: 'http'
-            }
-        ],
-        url: '/users/{id}',
-        ...options,
-        headers: {
-            'Content-Type': 'application/json',
-            ...options.headers
-        }
-    });
+export const updateUser = <ThrowOnError extends boolean = false>(
+  options: Options<UpdateUserData, ThrowOnError>,
+) => {
+  return (options.client ?? client).put<
+    UpdateUserResponses,
+    UpdateUserErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [
+      {
+        scheme: 'bearer',
+        type: 'http',
+      },
+    ],
+    url: '/users/{id}',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
 };
 
 /**
@@ -118,18 +221,24 @@ export const updateUser = <ThrowOnError extends boolean = false>(options: Option
  *
  * Get all expenses for a user. Users can only access their own expenses.
  */
-export const getUserExpenses = <ThrowOnError extends boolean = false>(options: Options<GetUserExpensesData, ThrowOnError>) => {
-    return (options.client ?? client).get<GetUserExpensesResponses, GetUserExpensesErrors, ThrowOnError>({
-        responseType: 'json',
-        security: [
-            {
-                scheme: 'bearer',
-                type: 'http'
-            }
-        ],
-        url: '/users/{id}/expenses',
-        ...options
-    });
+export const getUserExpenses = <ThrowOnError extends boolean = false>(
+  options: Options<GetUserExpensesData, ThrowOnError>,
+) => {
+  return (options.client ?? client).get<
+    GetUserExpensesResponses,
+    GetUserExpensesErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [
+      {
+        scheme: 'bearer',
+        type: 'http',
+      },
+    ],
+    url: '/users/{id}/expenses',
+    ...options,
+  });
 };
 
 /**
@@ -137,18 +246,49 @@ export const getUserExpenses = <ThrowOnError extends boolean = false>(options: O
  *
  * Get balance summary for a user including total balance, group balances, and peer balances. Users can only access their own balances.
  */
-export const getUserBalances = <ThrowOnError extends boolean = false>(options: Options<GetUserBalancesData, ThrowOnError>) => {
-    return (options.client ?? client).get<GetUserBalancesResponses, GetUserBalancesErrors, ThrowOnError>({
-        responseType: 'json',
-        security: [
-            {
-                scheme: 'bearer',
-                type: 'http'
-            }
-        ],
-        url: '/users/{id}/balances',
-        ...options
-    });
+export const getUserBalances = <ThrowOnError extends boolean = false>(
+  options: Options<GetUserBalancesData, ThrowOnError>,
+) => {
+  return (options.client ?? client).get<
+    GetUserBalancesResponses,
+    GetUserBalancesErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [
+      {
+        scheme: 'bearer',
+        type: 'http',
+      },
+    ],
+    url: '/users/{id}/balances',
+    ...options,
+  });
+};
+
+/**
+ * Get user's groups
+ *
+ * Get all groups that the authenticated user is a member of.
+ */
+export const getUserGroups = <ThrowOnError extends boolean = false>(
+  options?: Options<GetUserGroupsData, ThrowOnError>,
+) => {
+  return (options?.client ?? client).get<
+    GetUserGroupsResponses,
+    GetUserGroupsErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [
+      {
+        scheme: 'bearer',
+        type: 'http',
+      },
+    ],
+    url: '/groups',
+    ...options,
+  });
 };
 
 /**
@@ -156,22 +296,28 @@ export const getUserBalances = <ThrowOnError extends boolean = false>(options: O
  *
  * Create a new expense sharing group. The creator becomes the admin.
  */
-export const createGroup = <ThrowOnError extends boolean = false>(options: Options<CreateGroupData, ThrowOnError>) => {
-    return (options.client ?? client).post<CreateGroupResponses, CreateGroupErrors, ThrowOnError>({
-        responseType: 'json',
-        security: [
-            {
-                scheme: 'bearer',
-                type: 'http'
-            }
-        ],
-        url: '/groups',
-        ...options,
-        headers: {
-            'Content-Type': 'application/json',
-            ...options.headers
-        }
-    });
+export const createGroup = <ThrowOnError extends boolean = false>(
+  options: Options<CreateGroupData, ThrowOnError>,
+) => {
+  return (options.client ?? client).post<
+    CreateGroupResponses,
+    CreateGroupErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [
+      {
+        scheme: 'bearer',
+        type: 'http',
+      },
+    ],
+    url: '/groups',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
 };
 
 /**
@@ -179,18 +325,24 @@ export const createGroup = <ThrowOnError extends boolean = false>(options: Optio
  *
  * Get group details by group ID. User must be a member of the group.
  */
-export const getGroup = <ThrowOnError extends boolean = false>(options: Options<GetGroupData, ThrowOnError>) => {
-    return (options.client ?? client).get<GetGroupResponses, GetGroupErrors, ThrowOnError>({
-        responseType: 'json',
-        security: [
-            {
-                scheme: 'bearer',
-                type: 'http'
-            }
-        ],
-        url: '/groups/{id}',
-        ...options
-    });
+export const getGroup = <ThrowOnError extends boolean = false>(
+  options: Options<GetGroupData, ThrowOnError>,
+) => {
+  return (options.client ?? client).get<
+    GetGroupResponses,
+    GetGroupErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [
+      {
+        scheme: 'bearer',
+        type: 'http',
+      },
+    ],
+    url: '/groups/{id}',
+    ...options,
+  });
 };
 
 /**
@@ -198,18 +350,24 @@ export const getGroup = <ThrowOnError extends boolean = false>(options: Options<
  *
  * Get all members of a group. User must be a member of the group.
  */
-export const getGroupMembers = <ThrowOnError extends boolean = false>(options: Options<GetGroupMembersData, ThrowOnError>) => {
-    return (options.client ?? client).get<GetGroupMembersResponses, GetGroupMembersErrors, ThrowOnError>({
-        responseType: 'json',
-        security: [
-            {
-                scheme: 'bearer',
-                type: 'http'
-            }
-        ],
-        url: '/groups/{id}/members',
-        ...options
-    });
+export const getGroupMembers = <ThrowOnError extends boolean = false>(
+  options: Options<GetGroupMembersData, ThrowOnError>,
+) => {
+  return (options.client ?? client).get<
+    GetGroupMembersResponses,
+    GetGroupMembersErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [
+      {
+        scheme: 'bearer',
+        type: 'http',
+      },
+    ],
+    url: '/groups/{id}/members',
+    ...options,
+  });
 };
 
 /**
@@ -217,22 +375,28 @@ export const getGroupMembers = <ThrowOnError extends boolean = false>(options: O
  *
  * Add a new member to a group. User must be an admin of the group.
  */
-export const addGroupMember = <ThrowOnError extends boolean = false>(options: Options<AddGroupMemberData, ThrowOnError>) => {
-    return (options.client ?? client).post<AddGroupMemberResponses, AddGroupMemberErrors, ThrowOnError>({
-        responseType: 'json',
-        security: [
-            {
-                scheme: 'bearer',
-                type: 'http'
-            }
-        ],
-        url: '/groups/{id}/members',
-        ...options,
-        headers: {
-            'Content-Type': 'application/json',
-            ...options.headers
-        }
-    });
+export const addGroupMember = <ThrowOnError extends boolean = false>(
+  options: Options<AddGroupMemberData, ThrowOnError>,
+) => {
+  return (options.client ?? client).post<
+    AddGroupMemberResponses,
+    AddGroupMemberErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [
+      {
+        scheme: 'bearer',
+        type: 'http',
+      },
+    ],
+    url: '/groups/{id}/members',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
 };
 
 /**
@@ -240,18 +404,24 @@ export const addGroupMember = <ThrowOnError extends boolean = false>(options: Op
  *
  * Remove a member from a group. User must be an admin of the group.
  */
-export const removeGroupMember = <ThrowOnError extends boolean = false>(options: Options<RemoveGroupMemberData, ThrowOnError>) => {
-    return (options.client ?? client).delete<RemoveGroupMemberResponses, RemoveGroupMemberErrors, ThrowOnError>({
-        responseType: 'json',
-        security: [
-            {
-                scheme: 'bearer',
-                type: 'http'
-            }
-        ],
-        url: '/groups/{id}/members/{memberId}',
-        ...options
-    });
+export const removeGroupMember = <ThrowOnError extends boolean = false>(
+  options: Options<RemoveGroupMemberData, ThrowOnError>,
+) => {
+  return (options.client ?? client).delete<
+    RemoveGroupMemberResponses,
+    RemoveGroupMemberErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [
+      {
+        scheme: 'bearer',
+        type: 'http',
+      },
+    ],
+    url: '/groups/{id}/members/{memberId}',
+    ...options,
+  });
 };
 
 /**
@@ -259,18 +429,24 @@ export const removeGroupMember = <ThrowOnError extends boolean = false>(options:
  *
  * Leave a group. User must be a member of the group.
  */
-export const leaveGroup = <ThrowOnError extends boolean = false>(options: Options<LeaveGroupData, ThrowOnError>) => {
-    return (options.client ?? client).post<LeaveGroupResponses, LeaveGroupErrors, ThrowOnError>({
-        responseType: 'json',
-        security: [
-            {
-                scheme: 'bearer',
-                type: 'http'
-            }
-        ],
-        url: '/groups/{id}/leave',
-        ...options
-    });
+export const leaveGroup = <ThrowOnError extends boolean = false>(
+  options: Options<LeaveGroupData, ThrowOnError>,
+) => {
+  return (options.client ?? client).post<
+    LeaveGroupResponses,
+    LeaveGroupErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [
+      {
+        scheme: 'bearer',
+        type: 'http',
+      },
+    ],
+    url: '/groups/{id}/leave',
+    ...options,
+  });
 };
 
 /**
@@ -278,18 +454,24 @@ export const leaveGroup = <ThrowOnError extends boolean = false>(options: Option
  *
  * Get all expenses for a group. User must be a member of the group.
  */
-export const getGroupExpenses = <ThrowOnError extends boolean = false>(options: Options<GetGroupExpensesData, ThrowOnError>) => {
-    return (options.client ?? client).get<GetGroupExpensesResponses, GetGroupExpensesErrors, ThrowOnError>({
-        responseType: 'json',
-        security: [
-            {
-                scheme: 'bearer',
-                type: 'http'
-            }
-        ],
-        url: '/groups/{id}/expenses',
-        ...options
-    });
+export const getGroupExpenses = <ThrowOnError extends boolean = false>(
+  options: Options<GetGroupExpensesData, ThrowOnError>,
+) => {
+  return (options.client ?? client).get<
+    GetGroupExpensesResponses,
+    GetGroupExpensesErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [
+      {
+        scheme: 'bearer',
+        type: 'http',
+      },
+    ],
+    url: '/groups/{id}/expenses',
+    ...options,
+  });
 };
 
 /**
@@ -297,18 +479,24 @@ export const getGroupExpenses = <ThrowOnError extends boolean = false>(options: 
  *
  * Get balance summary for all members of a group. User must be a member of the group.
  */
-export const getGroupBalances = <ThrowOnError extends boolean = false>(options: Options<GetGroupBalancesData, ThrowOnError>) => {
-    return (options.client ?? client).get<GetGroupBalancesResponses, GetGroupBalancesErrors, ThrowOnError>({
-        responseType: 'json',
-        security: [
-            {
-                scheme: 'bearer',
-                type: 'http'
-            }
-        ],
-        url: '/groups/{id}/balances',
-        ...options
-    });
+export const getGroupBalances = <ThrowOnError extends boolean = false>(
+  options: Options<GetGroupBalancesData, ThrowOnError>,
+) => {
+  return (options.client ?? client).get<
+    GetGroupBalancesResponses,
+    GetGroupBalancesErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [
+      {
+        scheme: 'bearer',
+        type: 'http',
+      },
+    ],
+    url: '/groups/{id}/balances',
+    ...options,
+  });
 };
 
 /**
@@ -316,22 +504,28 @@ export const getGroupBalances = <ThrowOnError extends boolean = false>(options: 
  *
  * Create a new expense. If group_id is provided, user must be a member of the group.
  */
-export const createExpense = <ThrowOnError extends boolean = false>(options: Options<CreateExpenseData, ThrowOnError>) => {
-    return (options.client ?? client).post<CreateExpenseResponses, CreateExpenseErrors, ThrowOnError>({
-        responseType: 'json',
-        security: [
-            {
-                scheme: 'bearer',
-                type: 'http'
-            }
-        ],
-        url: '/expenses',
-        ...options,
-        headers: {
-            'Content-Type': 'application/json',
-            ...options.headers
-        }
-    });
+export const createExpense = <ThrowOnError extends boolean = false>(
+  options: Options<CreateExpenseData, ThrowOnError>,
+) => {
+  return (options.client ?? client).post<
+    CreateExpenseResponses,
+    CreateExpenseErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [
+      {
+        scheme: 'bearer',
+        type: 'http',
+      },
+    ],
+    url: '/expenses',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
 };
 
 /**
@@ -339,18 +533,24 @@ export const createExpense = <ThrowOnError extends boolean = false>(options: Opt
  *
  * Get expense details by expense ID. User must be part of the expense.
  */
-export const getExpense = <ThrowOnError extends boolean = false>(options: Options<GetExpenseData, ThrowOnError>) => {
-    return (options.client ?? client).get<GetExpenseResponses, GetExpenseErrors, ThrowOnError>({
-        responseType: 'json',
-        security: [
-            {
-                scheme: 'bearer',
-                type: 'http'
-            }
-        ],
-        url: '/expenses/{id}',
-        ...options
-    });
+export const getExpense = <ThrowOnError extends boolean = false>(
+  options: Options<GetExpenseData, ThrowOnError>,
+) => {
+  return (options.client ?? client).get<
+    GetExpenseResponses,
+    GetExpenseErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [
+      {
+        scheme: 'bearer',
+        type: 'http',
+      },
+    ],
+    url: '/expenses/{id}',
+    ...options,
+  });
 };
 
 /**
@@ -358,22 +558,28 @@ export const getExpense = <ThrowOnError extends boolean = false>(options: Option
  *
  * Create a settlement record to track a payment between users. The from_user_id must match the authenticated user.
  */
-export const createSettlement = <ThrowOnError extends boolean = false>(options: Options<CreateSettlementData, ThrowOnError>) => {
-    return (options.client ?? client).post<CreateSettlementResponses, CreateSettlementErrors, ThrowOnError>({
-        responseType: 'json',
-        security: [
-            {
-                scheme: 'bearer',
-                type: 'http'
-            }
-        ],
-        url: '/settlements',
-        ...options,
-        headers: {
-            'Content-Type': 'application/json',
-            ...options.headers
-        }
-    });
+export const createSettlement = <ThrowOnError extends boolean = false>(
+  options: Options<CreateSettlementData, ThrowOnError>,
+) => {
+  return (options.client ?? client).post<
+    CreateSettlementResponses,
+    CreateSettlementErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [
+      {
+        scheme: 'bearer',
+        type: 'http',
+      },
+    ],
+    url: '/settlements',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
 };
 
 /**
@@ -381,18 +587,24 @@ export const createSettlement = <ThrowOnError extends boolean = false>(options: 
  *
  * Get settlement details by settlement ID. User must be involved in the settlement.
  */
-export const getSettlement = <ThrowOnError extends boolean = false>(options: Options<GetSettlementData, ThrowOnError>) => {
-    return (options.client ?? client).get<GetSettlementResponses, GetSettlementErrors, ThrowOnError>({
-        responseType: 'json',
-        security: [
-            {
-                scheme: 'bearer',
-                type: 'http'
-            }
-        ],
-        url: '/settlements/{id}',
-        ...options
-    });
+export const getSettlement = <ThrowOnError extends boolean = false>(
+  options: Options<GetSettlementData, ThrowOnError>,
+) => {
+  return (options.client ?? client).get<
+    GetSettlementResponses,
+    GetSettlementErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [
+      {
+        scheme: 'bearer',
+        type: 'http',
+      },
+    ],
+    url: '/settlements/{id}',
+    ...options,
+  });
 };
 
 /**
@@ -400,22 +612,28 @@ export const getSettlement = <ThrowOnError extends boolean = false>(options: Opt
  *
  * Mark a settlement as completed. User must be involved in the settlement.
  */
-export const completeSettlement = <ThrowOnError extends boolean = false>(options: Options<CompleteSettlementData, ThrowOnError>) => {
-    return (options.client ?? client).put<CompleteSettlementResponses, CompleteSettlementErrors, ThrowOnError>({
-        responseType: 'json',
-        security: [
-            {
-                scheme: 'bearer',
-                type: 'http'
-            }
-        ],
-        url: '/settlements/{id}/complete',
-        ...options,
-        headers: {
-            'Content-Type': 'application/json',
-            ...options.headers
-        }
-    });
+export const completeSettlement = <ThrowOnError extends boolean = false>(
+  options: Options<CompleteSettlementData, ThrowOnError>,
+) => {
+  return (options.client ?? client).put<
+    CompleteSettlementResponses,
+    CompleteSettlementErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [
+      {
+        scheme: 'bearer',
+        type: 'http',
+      },
+    ],
+    url: '/settlements/{id}/complete',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
 };
 
 /**
@@ -423,18 +641,24 @@ export const completeSettlement = <ThrowOnError extends boolean = false>(options
  *
  * Cancel a pending settlement. User must be involved in the settlement.
  */
-export const cancelSettlement = <ThrowOnError extends boolean = false>(options: Options<CancelSettlementData, ThrowOnError>) => {
-    return (options.client ?? client).put<CancelSettlementResponses, CancelSettlementErrors, ThrowOnError>({
-        responseType: 'json',
-        security: [
-            {
-                scheme: 'bearer',
-                type: 'http'
-            }
-        ],
-        url: '/settlements/{id}/cancel',
-        ...options
-    });
+export const cancelSettlement = <ThrowOnError extends boolean = false>(
+  options: Options<CancelSettlementData, ThrowOnError>,
+) => {
+  return (options.client ?? client).put<
+    CancelSettlementResponses,
+    CancelSettlementErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [
+      {
+        scheme: 'bearer',
+        type: 'http',
+      },
+    ],
+    url: '/settlements/{id}/cancel',
+    ...options,
+  });
 };
 
 /**
@@ -442,16 +666,22 @@ export const cancelSettlement = <ThrowOnError extends boolean = false>(options: 
  *
  * Get all pending settlements for the authenticated user.
  */
-export const getPendingSettlements = <ThrowOnError extends boolean = false>(options?: Options<GetPendingSettlementsData, ThrowOnError>) => {
-    return (options?.client ?? client).get<GetPendingSettlementsResponses, GetPendingSettlementsErrors, ThrowOnError>({
-        responseType: 'json',
-        security: [
-            {
-                scheme: 'bearer',
-                type: 'http'
-            }
-        ],
-        url: '/settlements/pending',
-        ...options
-    });
+export const getPendingSettlements = <ThrowOnError extends boolean = false>(
+  options?: Options<GetPendingSettlementsData, ThrowOnError>,
+) => {
+  return (options?.client ?? client).get<
+    GetPendingSettlementsResponses,
+    GetPendingSettlementsErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [
+      {
+        scheme: 'bearer',
+        type: 'http',
+      },
+    ],
+    url: '/settlements/pending',
+    ...options,
+  });
 };
